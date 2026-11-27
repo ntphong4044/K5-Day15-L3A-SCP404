@@ -45,4 +45,6 @@ Giả thuyết ở `evidence/hypothesis.md`: **đúng / sai / phải đổi** �
 
 | Vai | Giờ hẹn | Đã xong? |
 |---|---|---|
-| | | |
+| *(P1 — điền vai, không ghi tên)* | *(điền ngày/giờ)* | Chưa |
+| *(P2 — điền vai, không ghi tên)* | *(điền ngày/giờ)* | Chưa |
+| *(P3 — điền vai, không ghi tên)* | *(điền ngày/giờ)* | Chưa |

@@ -40,6 +40,6 @@ Khung chỉ dùng thư viện chuẩn của Python. Thêm thư viện thì ghi v
 
 ## Quy ước của nhóm
 
-- Ngôn ngữ trả lời người dùng: __
-- Phong cách code / đặt tên: __
-- Ai duyệt thay đổi do agent tạo trước khi commit: __
+- Ngôn ngữ trả lời người dùng: Tiếng Việt (ngắn gọn, rõ số liệu từ công cụ, nêu rõ hệ quả trước thao tác không đảo được)
+- Phong cách code / đặt tên: Python 3.10+ dùng thư viện chuẩn, tên hàm/biến tiếng Việt không dấu `snake_case` khớp `codebase/agent.py` và `codebase/tools.py`
+- Ai duyệt thay đổi do agent tạo trước khi commit: Nguyễn Tuấn Phong (Đội trưởng)

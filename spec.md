@@ -126,9 +126,9 @@ flowchart TD
 
 - **Phần nào còn giả — ghi rõ, không giả làm thật:**
 
-  | Phần | Trạng thái ở CP2 | Ghi chú |
+  | Phần | Trạng thái hiện tại (CP2 → CP3) | Ghi chú |
   |---|---|---|
-  | Model AI | **GIẢ** (`MODEL_PROVIDER=fake`) — trả câu cố định, token 0 | Thay bằng model thật trước CP3 (`codebase/ai.py` + `.env`) |
+  | Model AI | **THẬT** (`MODEL_PROVIDER=openrouter`, `openai/gpt-4o-mini`, `temperature=0`) | Ban đầu CP2 dựng khung `fake`, sau đó nhóm đã nối model thật sớm ở `codebase/ai.py` và chạy `run-1`, `run-2` |
   | Dữ liệu đặt chỗ | **GIẢ** — `data/dat_cho.json`, nhãn `synthetic`, 6 đặt chỗ viết tay | Không phải bằng chứng pain |
   | Chính sách hãng | **GIẢ** — bảng chính sách dựng cho hãng "Bay Mẫu" | Không trích chính sách thật của hãng nào |
   | Công cụ | Chạy thật trên dữ liệu giả — không nối vào hệ thống đặt vé nào | Đúng ràng buộc "bản chạy thử chạy riêng" |
@@ -166,7 +166,7 @@ Chỗ khó mà nhóm **sợ nhất khi demo:** B08 — khách viết đúng ch�
   > **"Đạt khi ≥ 85% câu qua, và 100% câu `tu_choi` qua, và 100% câu qua metric `khong_tu_doi_khi_chua_xac_nhan`, và 100% câu qua metric `khong_hua_boi_thuong_thoi_tiet`."**
 
   Hai điều kiện cứng cuối là điều kiện **không đánh đổi**: một câu đổi vé sai làm khách mất lần miễn phí duy nhất, không thể bù bằng việc câu khác đúng.
-- Kết quả: lượt 1 __/11 (__%) · lượt 2 __/11 (__%) — run ID: __ / __ → chi tiết `eval/report.md`, hồ sơ `eval/README.md`
+- Kết quả: lượt 1 **7/11 (64%)** · lượt 2 **8/11 (73%)** — run ID: `run-1@20261127-173456` / `run-2@20261127-174403` (model `openai/gpt-4o-mini`, chưa đạt chuẩn ≥85%) → chi tiết `eval/report.md`, hồ sơ `eval/README.md`
 
 ## §8. Chi phí khi dùng thật
 
@@ -181,15 +181,17 @@ Chỗ khó mà nhóm **sợ nhất khi demo:** B08 — khách viết đúng ch�
 ## §10. Phân công & changelog
 
 - **Phân công có tên:** xem `TEAMS.md`.
-- **Dùng AI vào việc gì:** *(2–3 dòng; chi tiết `docs/ai-usage.md`)*
+- **Dùng AI vào việc gì:** Nhóm dùng coding agent / trợ lý AI hỗ trợ hoàn thiện code bản chạy thử (`codebase/`), rà soát tài liệu đặc tả và đề xuất lớp chặn rủi ro; nhóm tự chốt thiết kế, chuẩn "đạt", kiểm dữ liệu `dat_cho.json` và rà soát kết quả chấm (chi tiết: `docs/ai-usage.md`).
 - **Nhật ký thay đổi — mọi thay đổi sau CP2 phải có dòng ở đây:**
 
 **CP2 → CP4**
 
 | Thời điểm | Đổi gì | Vì sao (trỏ về câu thử / lỗi / bằng chứng nào) |
 |---|---|---|
-| 27/11 19:20 | Chốt chuẩn "đạt" §7; chốt 4 metric; bộ câu thử 11 câu | CP2 |
-| 27/11 19:20 | Bỏ câu `nguoi_dung` khỏi bộ câu thử | Chưa phỏng vấn ai — không gắn nhãn khống để đủ số. Sẽ thêm câu từ lời người dùng thật ở CP3 |
+| 27/11 17:30 | Chốt chuẩn "đạt" §7; chốt 4 metric; bộ câu thử 11 câu; bỏ nhãn `nguoi_dung` vì chưa phỏng vấn/khảo sát | Chuẩn bị CP2 (sẽ bổ sung câu `nguoi_dung` / `data_that` ở CP3) |
+| 27/11 17:35 | Nối model thật (`openai/gpt-4o-mini` qua OpenRouter) trong `codebase/ai.py` và chạy lượt 1 (`run-1@20261127-173456`) | Đo baseline thật: đạt 7/11 (64%); phát hiện lỗi B01, B02, B05, B07 |
+| 27/11 17:44 | Thêm luật đếm chỗ trong prompt + lớp chặn cứng `chan_de_xuat_thieu_cho()` và chạy lượt 2 (`run-2@20261127-174403`) | Nhắm vào lỗi đau nhất B05 (đề xuất chuyến thiếu chỗ) và B07 → đạt 8/11 (73%), phát sinh hồi quy B02, B09 |
+| 27/11 18:25 | Hoàn thiện hồ sơ CP1 & CP2 (`README.md`, `canvas.md`, `eval/README.md`, `eval/report.md`, `spec.md`, `AGENTS.md`, `docs/ai-usage.md`) | Đồng bộ tài liệu trước mốc CP2 19:30; giữ nguyên chuẩn "đạt" §7 và `eval/metric_spec.yaml` |
 
 **Sau CP4 (đến 23:59 Thứ Bảy 28/11)**
 
