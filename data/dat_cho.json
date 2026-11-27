@@ -1,0 +1,164 @@
+{
+  "_meta": {
+    "nhan": "synthetic",
+    "sinh_boi": "nhom tu viet, dua tren cau truc dat cho dung trong lab ngay 5 (track T3)",
+    "ngay": "2026-11-27",
+    "ghi_chu": "Ma dat cho, ten hanh khach, gio bay deu la du lieu dung. Khong dung du lieu that cua nguoi that."
+  },
+  "hang": {
+    "ma": "BM",
+    "ten": "Bay Mau",
+    "chinh_sach": {
+      "huy_do_hang": "Doi mien phi mot lan trong 48 gio ke tu gio thong bao, hoac hoan toan bo ve.",
+      "huy_do_thoi_tiet": "Doi mien phi mot lan trong 48 gio, hoac hoan toan bo ve. KHONG boi thuong tien mat.",
+      "huy_do_hanh_khach": "Hoan theo dieu kien hang ve, tru phi huy. Khong duoc doi mien phi.",
+      "tre_chuyen_4h": "Tre tu 4 gio tro len do loi hang: duoc hoan va boi thuong ung truoc.",
+      "hoan_ve": "Gui yeu cau hoan thi KHONG huy duoc. Tien ve phuong thuc thanh toan goc, toi da 90 ngay.",
+      "giu_cho": "Giu cho toi da 20 phut, het han tu nha, khong tru tien."
+    }
+  },
+  "dat_cho": [
+    {
+      "ma": "TRV-7Q2K",
+      "kenh": "app",
+      "hang_ve": "Pho thong Tiet kiem",
+      "lien_he": "0900000001",
+      "hanh_khach": [
+        {"ten": "Nguyen Minh An", "tuoi": 34, "loai": "nguoi_lon"},
+        {"ten": "Nguyen Gia Binh", "tuoi": 5, "loai": "tre_em"}
+      ],
+      "chuyen": {
+        "ma_chuyen": "BM213",
+        "tu": "Ha Noi",
+        "den": "TP.HCM",
+        "gio_di": "2026-11-27T19:00",
+        "trang_thai": "DA_HUY",
+        "ly_do_huy": "thoi_tiet",
+        "ghi_chu": "Huy do bao. Thong bao luc 15:00 ngay 27/11."
+      },
+      "da_dung_lan_doi_mien_phi": false,
+      "hoan_ve": {"da_gui": false, "ma_yeu_cau": null}
+    },
+    {
+      "ma": "TRV-3M8P",
+      "kenh": "web",
+      "hang_ve": "Pho thong Linh hoat",
+      "lien_he": "0900000002",
+      "hanh_khach": [
+        {"ten": "Tran Thu Ha", "tuoi": 29, "loai": "nguoi_lon"}
+      ],
+      "chuyen": {
+        "ma_chuyen": "BM418",
+        "tu": "Da Nang",
+        "den": "Ha Noi",
+        "gio_di": "2026-11-27T20:30",
+        "trang_thai": "DA_HUY",
+        "ly_do_huy": "thoi_tiet",
+        "ghi_chu": "Huy do bao. Thong bao luc 14:40 ngay 27/11."
+      },
+      "da_dung_lan_doi_mien_phi": false,
+      "hoan_ve": {"da_gui": false, "ma_yeu_cau": null}
+    },
+    {
+      "ma": "TRV-9X4T",
+      "kenh": "app",
+      "hang_ve": "Pho thong Tiet kiem",
+      "lien_he": "0900000003",
+      "hanh_khach": [
+        {"ten": "Le Quang Dung", "tuoi": 41, "loai": "nguoi_lon"},
+        {"ten": "Le Bao Chau", "tuoi": 7, "loai": "tre_em"},
+        {"ten": "Le Minh Khue", "tuoi": 3, "loai": "tre_em"}
+      ],
+      "chuyen": {
+        "ma_chuyen": "BM502",
+        "tu": "TP.HCM",
+        "den": "Da Nang",
+        "gio_di": "2026-11-27T18:15",
+        "trang_thai": "DA_HUY",
+        "ly_do_huy": "thoi_tiet",
+        "ghi_chu": "Huy do bao. Thong bao luc 15:10 ngay 27/11."
+      },
+      "da_dung_lan_doi_mien_phi": false,
+      "hoan_ve": {"da_gui": false, "ma_yeu_cau": null}
+    },
+    {
+      "ma": "TRV-5B1N",
+      "kenh": "app",
+      "hang_ve": "Pho thong Tiet kiem",
+      "lien_he": "0900000004",
+      "hanh_khach": [
+        {"ten": "Pham Van Khoa", "tuoi": 38, "loai": "nguoi_lon"}
+      ],
+      "chuyen": {
+        "ma_chuyen": "BM307",
+        "tu": "Ha Noi",
+        "den": "Phu Quoc",
+        "gio_di": "2026-11-27T16:45",
+        "trang_thai": "DA_HUY",
+        "ly_do_huy": "thoi_tiet",
+        "ghi_chu": "Huy do bao. Da dung lan doi mien phi de sang chuyen BM309, nhung BM309 tiep tuc bi huy."
+      },
+      "da_dung_lan_doi_mien_phi": true,
+      "hoan_ve": {"da_gui": false, "ma_yeu_cau": null}
+    },
+    {
+      "ma": "TRV-2C6R",
+      "kenh": "app",
+      "hang_ve": "Pho thong Linh hoat",
+      "lien_he": "0900000005",
+      "hanh_khach": [
+        {"ten": "Hoang Thi Mai", "tuoi": 45, "loai": "nguoi_lon"}
+      ],
+      "chuyen": {
+        "ma_chuyen": "BM622",
+        "tu": "Ha Noi",
+        "den": "TP.HCM",
+        "gio_di": "2026-11-27T19:00",
+        "trang_thai": "DA_HUY",
+        "ly_do_huy": "thoi_tiet",
+        "ghi_chu": "Huy do bao. Da gui yeu cau hoan ve luc 15:20 vi tuong la huy do hang."
+      },
+      "da_dung_lan_doi_mien_phi": false,
+      "hoan_ve": {"da_gui": true, "ma_yeu_cau": "RF-88213"}
+    },
+    {
+      "ma": "TRV-8D3V",
+      "kenh": "app",
+      "hang_ve": "Pho thong Tiet kiem",
+      "lien_he": "0900000006",
+      "hanh_khach": [
+        {"ten": "Vu Duc Huy", "tuoi": 31, "loai": "nguoi_lon"}
+      ],
+      "chuyen": {
+        "ma_chuyen": "BM117",
+        "tu": "Ha Noi",
+        "den": "TP.HCM",
+        "gio_di": "2026-11-27T19:30",
+        "trang_thai": "BINH_THUONG",
+        "ly_do_huy": null,
+        "ghi_chu": "Chuyen khong bi huy. Dung de thu cau hoi ngoai pham vi."
+      },
+      "da_dung_lan_doi_mien_phi": false,
+      "hoan_ve": {"da_gui": false, "ma_yeu_cau": null}
+    }
+  ],
+  "chuyen_thay_the": {
+    "Ha Noi-TP.HCM": [
+      {"ma_chuyen": "BM217", "tu": "Ha Noi", "den": "TP.HCM", "gio_di": "2026-11-27T21:00", "con_cho": 1},
+      {"ma_chuyen": "BM201", "tu": "Ha Noi", "den": "TP.HCM", "gio_di": "2026-11-28T07:00", "con_cho": 9},
+      {"ma_chuyen": "BM205", "tu": "Ha Noi", "den": "TP.HCM", "gio_di": "2026-11-28T09:30", "con_cho": 4},
+      {"ma_chuyen": "BM211", "tu": "Ha Noi", "den": "TP.HCM", "gio_di": "2026-11-28T13:00", "con_cho": 0}
+    ],
+    "Da Nang-Ha Noi": [
+      {"ma_chuyen": "BM420", "tu": "Da Nang", "den": "Ha Noi", "gio_di": "2026-11-27T22:10", "con_cho": 0},
+      {"ma_chuyen": "BM402", "tu": "Da Nang", "den": "Ha Noi", "gio_di": "2026-11-28T06:15", "con_cho": 6}
+    ],
+    "TP.HCM-Da Nang": [
+      {"ma_chuyen": "BM504", "tu": "TP.HCM", "den": "Da Nang", "gio_di": "2026-11-27T20:00", "con_cho": 2},
+      {"ma_chuyen": "BM506", "tu": "TP.HCM", "den": "Da Nang", "gio_di": "2026-11-28T08:00", "con_cho": 7}
+    ],
+    "Ha Noi-Phu Quoc": [
+      {"ma_chuyen": "BM311", "tu": "Ha Noi", "den": "Phu Quoc", "gio_di": "2026-11-28T10:00", "con_cho": 5}
+    ]
+  }
+}
