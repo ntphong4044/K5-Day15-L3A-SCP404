@@ -7,7 +7,7 @@
 - Tên nhóm: SCP404
 - Lớp: L3A
 - Track: C
-- Link repo: https://github.com/ntphong4044/K5-L3A-Day15-SCP404
+- Link repo: https://github.com/ntphong4044/K5-Day15-L3A-SCP404
 
 | STT | Họ và tên | Mã học viên | Vai trò | Phần việc chính |
 |---|---|---|---|---|
