@@ -17,11 +17,17 @@ Chế độ giả (mặc định khi .env chưa có MODEL_PROVIDER, hoặc MODEL
 Nối model thật: điền .env (chép từ .env.example), rồi viết nhánh gọi API ở dưới theo docs/connect-model.md
 (có ví dụ OpenAI, Claude, model chạy trên máy, và cách nối nhà cung cấp khác). Không dán API key vào file này.
 """
+import json
 import os
+import urllib.error
+import urllib.request
 
 from tracing import model_call
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# OpenRouter dùng đúng định dạng OpenAI. Đổi URL này là đổi nhà cung cấp.
+URL_OPENROUTER = "https://openrouter.ai/api/v1/chat/completions"
 
 
 def load_env(path=os.path.join(ROOT, ".env")):
@@ -43,14 +49,37 @@ MODEL_NAME = (os.environ.get("MODEL_NAME") or "").strip()
 API_KEY = (os.environ.get("API_KEY") or "").strip()
 
 
+def post_json(url, headers, body, timeout=90):
+    """Gửi POST JSON, trả về JSON phản hồi. Chỉ dùng thư viện chuẩn (urllib)."""
+    req = urllib.request.Request(
+        url, data=json.dumps(body).encode("utf-8"), method="POST",
+        headers=dict({"Content-Type": "application/json"}, **headers))
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return json.loads(r.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        raise RuntimeError("HTTP %d: %s" % (e.code, e.read().decode("utf-8", "replace")[:300]))
+
+
 @model_call
 def call_model(system: str, user: str) -> dict:
     if MODEL_PROVIDER == "fake":
         last = (user.strip().splitlines() or [""])[-1]
         return {"text": "[câu trả lời giả — chưa nối model] " + last[:60], "model": "fake", "tokens_in": 0, "tokens_out": 0}
 
-    # NHÓM VIẾT: gọi model thật ở đây (theo MODEL_PROVIDER, MODEL_NAME, API_KEY) rồi trả đúng 4 khoá.
-    # Ví dụ chép được cho từng nhà cung cấp: docs/connect-model.md mục 2.
+    if MODEL_PROVIDER == "openrouter":
+        messages = ([{"role": "system", "content": system}] if system else []) \
+            + [{"role": "user", "content": user}]
+        data = post_json(URL_OPENROUTER, {"Authorization": "Bearer " + API_KEY},
+                         {"model": MODEL_NAME, "messages": messages, "temperature": 0})
+        if "error" in data:
+            raise RuntimeError("OpenRouter: %s" % json.dumps(data["error"], ensure_ascii=False)[:300])
+        u = data.get("usage") or {}
+        return {"text": data["choices"][0]["message"]["content"],
+                "model": data.get("model") or MODEL_NAME,
+                "tokens_in": u.get("prompt_tokens", 0),
+                "tokens_out": u.get("completion_tokens", 0)}
+
     raise NotImplementedError(
         "chưa viết phần gọi model thật cho MODEL_PROVIDER=%s trong codebase/ai.py — xem docs/connect-model.md"
         % MODEL_PROVIDER)
