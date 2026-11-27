@@ -45,6 +45,6 @@ Giả thuyết ở `evidence/hypothesis.md`: **đúng / sai / phải đổi** �
 
 | Vai | Giờ hẹn | Đã xong? |
 |---|---|---|
-| *(P1 — điền vai, không ghi tên)* | *(điền ngày/giờ)* | Chưa |
-| *(P2 — điền vai, không ghi tên)* | *(điền ngày/giờ)* | Chưa |
-| *(P3 — điền vai, không ghi tên)* | *(điền ngày/giờ)* | Chưa |
+| P1 · Phụ huynh từng đi máy bay cùng con nhỏ, đặt vé qua app (Traveloka / MoMo / app hãng) | 27/11 20:30 *(dự kiến)* | Chưa |
+| P2 · Nhân viên văn phòng hay đi công tác nội địa, từng bị huỷ hoặc đổi giờ chuyến bay | 27/11 21:00 *(dự kiến)* | Chưa |
+| P3 · Người đi du lịch tự túc / nhóm bạn, tự đặt và tự đổi/hoàn vé trên app | 28/11 08:00 *(dự kiến)* | Chưa |
