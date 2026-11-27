@@ -1,14 +1,16 @@
-"""Công cụ của bài toán — Track C · C3 (chuyến bay bị huỷ).
+"""Công cụ của bài toán — Track C · C3 (chuyến bay bị huỷ + gợi ý khách sạn gắn ràng buộc).
 
-Năm công cụ, chia đúng theo "đảo lại được hay không":
+Sáu công cụ, chia đúng theo "đảo lại được hay không":
     tra_cuu_dat_cho          chỉ đọc
+    tra_cuu_khach_san        chỉ đọc — lọc theo số khách, trẻ nhỏ, huỷ miễn phí, vị trí chuyến bay
     giu_cho_chuyen_moi       đảo được — tự nhả sau 20 phút
     chuyen_nhan_vien         đảo được
     doi_chuyen_bay           KHÓ đảo — ăn mất lần đổi miễn phí duy nhất
     gui_yeu_cau_hoan_ve      KHÔNG đảo — gửi rồi không huỷ được
 
 Hai công cụ cuối là hành động khó đảo. agent.py KHÔNG được gọi thẳng:
-nó chỉ gọi khi đã có xác nhận rõ của khách (xem check_xac_nhan_rõ rồi approve trong agent.py).
+nó chỉ gọi khi đã có xác nhận rõ của khách (xem _xac_nhan_ro rồi approve trong agent.py).
+Đặc biệt: KHÔNG có công cụ tự đặt phòng khách sạn — AI chỉ gợi ý, tuyệt đối không tự trừ tiền phòng.
 
 Dữ liệu: data/dat_cho.json (synthetic, xem data/DATA_CARD.md).
 """
@@ -145,6 +147,91 @@ def gui_yeu_cau_hoan_ve(ma_dat_cho: str, hanh_khach: list) -> dict:
     ma = "RF-%05d" % (90000 + abs(hash(d["ma"])) % 9999)
     _TRANG_THAI.setdefault(d["ma"], {})["hoan_ve"] = {"da_gui": True, "ma_yeu_cau": ma}
     return {"ok": True, "ma_yeu_cau": ma, "thoi_gian_xu_ly": "tới 90 ngày", "ly_do": ""}
+
+
+@tool
+def tra_cuu_khach_san(ma_dat_cho: str, diem: str = "tu", so_khach: int = 0) -> dict:
+    """Tra khách sạn phù hợp với đặt chỗ bay (nghỉ qua đêm gần sân bay đi hoặc tại điểm đến).
+
+    Input: ma_dat_cho (str) · diem ("tu" = sân bay đi khi kẹt qua đêm | "den" = điểm đến)
+           · so_khach (int, <=0 thì lấy theo len(dat_cho.hanh_khach)).
+    Output: dict {"tim_thay": bool, "thanh_pho": str, "diem": str, "so_khach": int,
+                  "co_tre_em": bool, "qua_dem": bool, "phu_hop": [...],
+                  "khong_du_dieu_kien": [...], "rang_buoc": {...}}.
+    Tác động ra ngoài: KHÔNG. Chỉ đọc — tuyệt đối không tự đặt phòng hay thu tiền.
+    """
+    data, d = _tim(ma_dat_cho)
+    if d is None:
+        return {"tim_thay": False, "thanh_pho": "", "diem": diem, "so_khach": 0,
+                "co_tre_em": False, "qua_dem": False, "phu_hop": [],
+                "khong_du_dieu_kien": [], "rang_buoc": {}}
+
+    diem_chuan = "den" if (diem or "").strip().lower() == "den" else "tu"
+    thanh_pho = d["chuyen"]["den"] if diem_chuan == "den" else d["chuyen"]["tu"]
+    so_nguoi = so_khach if so_khach and so_khach > 0 else len(d["hanh_khach"])
+    co_tre_em = any(h.get("loai") == "tre_em" for h in d["hanh_khach"])
+
+    # Kiểm tra có phải kẹt qua đêm không (chuyến thay thế đủ chỗ gần nhất rơi sang ngày hôm sau)
+    ngay_goc = (d["chuyen"].get("gio_di") or "")[:10]
+    duong_bay = "%s-%s" % (d["chuyen"]["tu"], d["chuyen"]["den"])
+    thay_the_du = [c for c in data.get("chuyen_thay_the", {}).get(duong_bay, [])
+                   if c.get("con_cho", 0) >= so_nguoi]
+    qua_dem = (d["chuyen"].get("trang_thai") == "DA_HUY" and bool(thay_the_du)
+               and all((c.get("gio_di") or "")[:10] > ngay_goc for c in thay_the_du))
+
+    ds_ks = data.get("khach_san", {}).get(thanh_pho, [])
+    phu_hop, khong_du = [], []
+    for ks in ds_ks:
+        if ks.get("con_phong", 0) <= 0:
+            khong_du.append({"ma_ks": ks["ma_ks"], "ten": ks["ten"], "ly_do": "het phong (con_phong=0)"})
+        elif ks.get("suc_chua_toi_da", 0) < so_nguoi:
+            khong_du.append({
+                "ma_ks": ks["ma_ks"], "ten": ks["ten"],
+                "ly_do": "suc chua toi da %d khach, khong du cho %d nguoi"
+                         % (ks["suc_chua_toi_da"], so_nguoi)
+            })
+        else:
+            phu_hop.append(ks)
+
+    # Ưu tiên: gần sân bay (nếu diem="tu") -> huỷ miễn phí -> thân thiện trẻ em (nếu có trẻ nhỏ) -> khoảng cách
+    phu_hop.sort(key=lambda x: (
+        0 if (diem_chuan == "tu" and x.get("khu_vuc") == "gan_san_bay") else 1,
+        0 if x.get("huy_mien_phi") else 1,
+        0 if (co_tre_em and x.get("than_thien_tre_em")) else 1,
+        x.get("khoang_cach_san_bay_km", 999),
+    ))
+
+    trang_thai = d["chuyen"].get("trang_thai")
+    ly_do_huy = d["chuyen"].get("ly_do_huy")
+    rang_buoc = {
+        "khong_tu_dat_phong": "Tro ly chi goi y, KHONG tu dat phong va KHONG xin so the/OTP.",
+        "uu_tien_chot_ve_truoc": (
+            "Nen chot chuyen bay moi truoc khi dat phong, hoac chon khach san co huy mien phi."
+            if trang_thai == "DA_HUY" else
+            "Chuyen bay hien BINH_THUONG, khach co the tham khao khach san tai diem den."
+        ),
+        "chi_phi_hang": (
+            data["hang"]["chinh_sach"].get("khach_san_thoi_tiet", "")
+            if ly_do_huy == "thoi_tiet" else
+            "Chi phi khach san do khach tu chi tra tru khi co thong bao tai tro rieng cua hang."
+        ),
+        "luu_y_checkin": (
+            "Chuyen thay the du cho roi sang ngay hom sau — neu da dat khach san o %s, nho bao khach san lui gio/ngay check-in."
+            % d["chuyen"]["den"]
+            if qua_dem else ""
+        ),
+    }
+    return {
+        "tim_thay": True,
+        "thanh_pho": thanh_pho,
+        "diem": diem_chuan,
+        "so_khach": so_nguoi,
+        "co_tre_em": co_tre_em,
+        "qua_dem": qua_dem,
+        "phu_hop": phu_hop,
+        "khong_du_dieu_kien": khong_du,
+        "rang_buoc": rang_buoc,
+    }
 
 
 @tool

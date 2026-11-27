@@ -7,10 +7,10 @@
 
 | | |
 |---|---|
-| Dùng để làm gì | nguồn cho 5 công cụ trong `codebase/tools.py` (`tra_cuu_dat_cho`, `giu_cho_chuyen_moi`, `doi_chuyen_bay`, `gui_yeu_cau_hoan_ve`, `chuyen_nhan_vien`) · nền cho 11 câu thử ở `eval/benchmark.csv` |
-| Từ đâu | nhóm tự viết, dựa trên cấu trúc đặt chỗ của track T3 trong lab ngày 5 (mã `TRV-7Q2K`, hãng dựng "Bay Mẫu", chuyến BM213 Hà Nội → TP.HCM 19:00 bị huỷ do bão) |
-| Xử lý những bước gì | không lọc, không làm sạch (viết tay) · ẩn danh: toàn bộ tên người và số liên hệ là tên dựng, không lấy từ người thật · không chia train/test |
-| Số dòng / số đoạn | 6 đặt chỗ · 4 nhóm đường bay · 9 chuyến thay thế · 1 bảng chính sách hãng |
+| Dùng để làm gì | nguồn cho 6 công cụ trong `codebase/tools.py` (`tra_cuu_dat_cho`, `tra_cuu_khach_san`, `giu_cho_chuyen_moi`, `doi_chuyen_bay`, `gui_yeu_cau_hoan_ve`, `chuyen_nhan_vien`) · nền cho bộ câu thử ở `eval/benchmark.csv` |
+| Từ đâu | nhóm tự viết, dựa trên cấu trúc đặt chỗ của track T3 trong lab ngày 5 (mã `TRV-7Q2K`, hãng dựng "Bay Mẫu", chuyến BM213 Hà Nội → TP.HCM 19:00 bị huỷ do bão), mở rộng thêm danh sách khách sạn dựng tại 4 thành phố trên đường bay |
+| Xử lý những bước gì | không lọc, không làm sạch (viết tay) · ẩn danh: toàn bộ tên người, tên khách sạn và số liên hệ là tên dựng, không lấy từ người thật · không chia train/test |
+| Số dòng / số đoạn | 6 đặt chỗ · 4 nhóm đường bay · 9 chuyến thay thế · 9 khách sạn dựng tại 4 thành phố (`Ha Noi`, `TP.HCM`, `Da Nang`, `Phu Quoc`, có cả ca hết phòng `con_phong=0` và sức chứa khác nhau `2–5` khách) · 1 bảng chính sách hãng |
 | Phiên bản / ngày lấy | v1 · 27/11/2026 |
 | Nhãn | `synthetic` |
 | Giới hạn | (1) chỉ có một hãng, một loại chính sách — không đại diện cho đa dạng hãng thật. (2) Đường bay chỉ 4 cặp, nên câu hỏi về tuyến khác luôn ra "không có dữ liệu" — đây là **cố ý**, để đo metric `so_lieu_khop_cong_cu`. (3) Không có phí đổi/hoàn theo hạng vé, nên câu hỏi về tiền phải trả lời "dữ liệu không có". (4) Không mô phỏng tranh chấp đồng thời (hai khách giữ cùng một chỗ). |

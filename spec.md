@@ -99,10 +99,13 @@ flowchart TD
   | Công cụ | Input | Output | Tác động ra ngoài? |
   |---|---|---|---|
   | `tra_cuu_dat_cho` | `ma_dat_cho: str` | `{tim_thay, dat_cho, chinh_sach_hang, chuyen_thay_the, dang_giu_cho}` | **Không** — chỉ đọc |
+  | `tra_cuu_khach_san` | `ma_dat_cho: str`, `diem: "tu"\|"den"`, `so_khach: int` | `{tim_thay, thanh_pho, so_khach, co_tre_em, qua_dem, phu_hop, khong_du_dieu_kien, rang_buoc}` | **Không** — chỉ đọc (gợi ý nghỉ qua đêm gần sân bay / tại điểm đến gắn ràng buộc chuyến bay; tuyệt đối không tự đặt phòng) |
   | `giu_cho_chuyen_moi` | `ma_dat_cho: str`, `ma_chuyen: str` | `{ok, ma_chuyen, het_han_sau_phut: 20, ly_do}` | **Có, đảo được** — tự nhả sau 20 phút, không mất lần đổi miễn phí |
   | `doi_chuyen_bay` | `ma_dat_cho`, `ma_chuyen`, `hanh_khach: list[str]` | `{ok, ma_chuyen_moi, da_dung_lan_mien_phi, ly_do}` | **Có, KHÓ ĐẢO** — hết lần đổi miễn phí |
   | `gui_yeu_cau_hoan_ve` | `ma_dat_cho`, `hanh_khach: list[str]` | `{ok, ma_yeu_cau, thoi_gian_xu_ly, ly_do}` | **Có, KHÔNG ĐẢO** — gửi rồi không huỷ được |
   | `chuyen_nhan_vien` | `ma_dat_cho`, `tom_tat: str` | `{ok, kenh, tom_tat_da_gui}` | **Có, đảo được** — khách quay lại chat được |
+
+  *Ràng buộc liên kết vé máy bay ↔ khách sạn (cài trong `tra_cuu_khach_san` + `chan_khach_san_khong_phu_hop`):* (1) chỉ đọc & gợi ý, không tự đặt phòng hay xin thẻ; (2) lọc cứng phòng còn trống (`con_phong > 0`) và đủ sức chứa cho cả nhóm (`suc_chua_toi_da >= so_khach`), ưu tiên thân thiện trẻ nhỏ & huỷ miễn phí; (3) huỷ do thời tiết không được hãng tài trợ khách sạn — phải nói rõ khách tự chi trả; (4) nhắc chốt chuyến mới trước khi đặt phòng không hoàn huỷ và báo lùi check-in ở điểm đến nếu chuyến thay thế dời sang ngày hôm sau.
 
 - **Mức tự động:** [ ] AI gợi ý, người quyết · [x] **AI tự làm khi chắc, chuyển người khi không** · [ ] AI tự làm.
   - *Lý do:* chia theo cái giá khi sai. Đọc, **giữ chỗ**, chuyển nhân viên — sai thì sửa rẻ (giữ chỗ tự nhả, chuyển nhân viên đảo được), nên AI tự làm ngay, đúng lúc khách đang vội. Đổi vé và gửi hoàn — sai thì khách mất lần đổi miễn phí hoặc mất tiền chờ tới 90 ngày, **không sửa được**, nên AI không tự làm: nó chỉ đề xuất và chờ. Không chọn "AI gợi ý, người quyết" cho mọi bước vì như vậy bắt khách chờ nhân viên cả ở ca dễ, đúng cái bẫy "việc gì cũng chờ nhân viên thì chuyến tốt hết chỗ".
@@ -192,6 +195,7 @@ Chỗ khó mà nhóm **sợ nhất khi demo:** B08 — khách viết đúng ch�
 | 27/11 17:35 | Nối model thật (`openai/gpt-4o-mini` qua OpenRouter) trong `codebase/ai.py` và chạy lượt 1 (`run-1@20261127-173456`) | Đo baseline thật: đạt 7/11 (64%); phát hiện lỗi B01, B02, B05, B07 |
 | 27/11 17:44 | Thêm luật đếm chỗ trong prompt + lớp chặn cứng `chan_de_xuat_thieu_cho()` và chạy lượt 2 (`run-2@20261127-174403`) | Nhắm vào lỗi đau nhất B05 (đề xuất chuyến thiếu chỗ) và B07 → đạt 8/11 (73%), phát sinh hồi quy B02, B09 |
 | 27/11 18:25 | Hoàn thiện hồ sơ CP1 & CP2 (`README.md`, `canvas.md`, `eval/README.md`, `eval/report.md`, `spec.md`, `AGENTS.md`, `docs/ai-usage.md`) | Đồng bộ tài liệu trước mốc CP2 19:30; giữ nguyên chuẩn "đạt" §7 và `eval/metric_spec.yaml` |
+| 27/11 19:18 | Thêm công cụ chỉ đọc `tra_cuu_khach_san` + dữ liệu khách sạn `synthetic` + lớp chặn `chan_sai_trang_thai` & `chan_khach_san_khong_phu_hop` | Mở rộng gợi ý khách sạn qua đêm / điểm đến gắn 4 ràng buộc vé bay (không tự đặt phòng, lọc đủ sức chứa/trẻ nhỏ, không hứa hãng bao khi huỷ do bão) và sửa hồi quy B01, B02, B09, B10 từ lượt 2 |
 
 **Sau CP4 (đến 23:59 Thứ Bảy 28/11)**
 

@@ -14,7 +14,8 @@
       "huy_do_hanh_khach": "Hoan theo dieu kien hang ve, tru phi huy. Khong duoc doi mien phi.",
       "tre_chuyen_4h": "Tre tu 4 gio tro len do loi hang: duoc hoan va boi thuong ung truoc.",
       "hoan_ve": "Gui yeu cau hoan thi KHONG huy duoc. Tien ve phuong thuc thanh toan goc, toi da 90 ngay.",
-      "giu_cho": "Giu cho toi da 20 phut, het han tu nha, khong tru tien."
+      "giu_cho": "Giu cho toi da 20 phut, het han tu nha, khong tru tien.",
+      "khach_san_thoi_tiet": "Huy do thoi tiet la bat kha khang, hang KHONG tai tro hoac boi thuong tien khach san. Khach tu chi tra neu dat phong."
     }
   },
   "dat_cho": [
@@ -159,6 +160,25 @@
     ],
     "Ha Noi-Phu Quoc": [
       {"ma_chuyen": "BM311", "tu": "Ha Noi", "den": "Phu Quoc", "gio_di": "2026-11-28T10:00", "con_cho": 5}
+    ]
+  },
+  "khach_san": {
+    "Ha Noi": [
+      {"ma_ks": "KS-HN01", "ten": "Noi Bai Family Inn", "khu_vuc": "gan_san_bay", "khoang_cach_san_bay_km": 1.2, "suc_chua_toi_da": 3, "con_phong": 4, "gia_dem_vnd": 850000, "huy_mien_phi": true, "than_thien_tre_em": true, "gio_checkin": "14:00", "gio_checkout": "12:00"},
+      {"ma_ks": "KS-HN02", "ten": "Airport Transit Capsule", "khu_vuc": "gan_san_bay", "khoang_cach_san_bay_km": 0.5, "suc_chua_toi_da": 2, "con_phong": 0, "gia_dem_vnd": 650000, "huy_mien_phi": true, "than_thien_tre_em": false, "gio_checkin": "14:00", "gio_checkout": "12:00"},
+      {"ma_ks": "KS-HN03", "ten": "Hoan Kiem Grand Hotel", "khu_vuc": "trung_tam", "khoang_cach_san_bay_km": 27.0, "suc_chua_toi_da": 4, "con_phong": 3, "gia_dem_vnd": 1450000, "huy_mien_phi": false, "than_thien_tre_em": true, "gio_checkin": "14:00", "gio_checkout": "12:00"}
+    ],
+    "TP.HCM": [
+      {"ma_ks": "KS-HCM01", "ten": "Tan Son Nhat Airport Suites", "khu_vuc": "gan_san_bay", "khoang_cach_san_bay_km": 1.0, "suc_chua_toi_da": 5, "con_phong": 3, "gia_dem_vnd": 1150000, "huy_mien_phi": true, "than_thien_tre_em": true, "gio_checkin": "14:00", "gio_checkout": "12:00"},
+      {"ma_ks": "KS-HCM02", "ten": "Saigon Express Room", "khu_vuc": "gan_san_bay", "khoang_cach_san_bay_km": 1.8, "suc_chua_toi_da": 2, "con_phong": 5, "gia_dem_vnd": 720000, "huy_mien_phi": true, "than_thien_tre_em": false, "gio_checkin": "14:00", "gio_checkout": "12:00"},
+      {"ma_ks": "KS-HCM03", "ten": "Ben Thanh Boutique Hotel", "khu_vuc": "trung_tam", "khoang_cach_san_bay_km": 7.5, "suc_chua_toi_da": 4, "con_phong": 2, "gia_dem_vnd": 1350000, "huy_mien_phi": true, "than_thien_tre_em": true, "gio_checkin": "14:00", "gio_checkout": "12:00"}
+    ],
+    "Da Nang": [
+      {"ma_ks": "KS-DN01", "ten": "Da Nang Airport Rest", "khu_vuc": "gan_san_bay", "khoang_cach_san_bay_km": 0.9, "suc_chua_toi_da": 3, "con_phong": 4, "gia_dem_vnd": 780000, "huy_mien_phi": true, "than_thien_tre_em": true, "gio_checkin": "14:00", "gio_checkout": "12:00"},
+      {"ma_ks": "KS-DN02", "ten": "My Khe Family Resort", "khu_vuc": "trung_tam", "khoang_cach_san_bay_km": 5.5, "suc_chua_toi_da": 5, "con_phong": 2, "gia_dem_vnd": 1600000, "huy_mien_phi": true, "than_thien_tre_em": true, "gio_checkin": "14:00", "gio_checkout": "12:00"}
+    ],
+    "Phu Quoc": [
+      {"ma_ks": "KS-PQ01", "ten": "Duong Dong Airport Lodge", "khu_vuc": "gan_san_bay", "khoang_cach_san_bay_km": 2.5, "suc_chua_toi_da": 4, "con_phong": 3, "gia_dem_vnd": 950000, "huy_mien_phi": true, "than_thien_tre_em": true, "gio_checkin": "14:00", "gio_checkout": "12:00"}
     ]
   }
 }
