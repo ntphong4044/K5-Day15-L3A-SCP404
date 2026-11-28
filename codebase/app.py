@@ -27,6 +27,14 @@ def _where(e):
     return os.path.relpath(p, base).replace(os.sep, "/") if p.startswith(base) else path
 
 def main() -> int:
+    if "--cli" not in sys.argv[1:]:
+        try:
+            from web import serve
+            no_open = "--no-open" in sys.argv[1:]
+            return serve(open_browser=not no_open)
+        except Exception as e:
+            print("Không mở được web demo (%s: %s) — chuyển sang chế độ dòng lệnh." % (type(e).__name__, e))
+
     try:
         import tracing
         from agent import answer

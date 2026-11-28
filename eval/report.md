@@ -12,8 +12,9 @@ Model: `openai/gpt-4o-mini` (OpenRouter, `temperature=0`).
 |---|---|---|---|---|---|---|---|
 | 1 | `run-1@20261127-173456` | 7/11 | 64% | 0/1 (0%) | 5/8 (62%) | 2/2 (100%) | Chưa đạt (< 85%) |
 | 2 | `run-2@20261127-174403` | 8/11 | 73% | 0/1 (0%) | 6/8 (75%) | 2/2 (100%) | Chưa đạt (< 85%) |
+| 3 *(bộ 22 câu)* | `run-3@20261128-144950` | 17/22 | 77% | 5/6 (83%) | 9/13 (69%) | 3/3 (100%) | Chưa đạt (< 85%; riêng 11 câu gốc đạt 9/11 = 82%) |
 
-Kết quả từng câu: `eval/run-1.csv`, `eval/run-2.csv`. Trace: `traces/run-1.jsonl`, `traces/run-2.jsonl`.
+Kết quả từng câu: `eval/run-1.csv`, `eval/run-2.csv`, `eval/run-3.csv`. Trace: `traces/run-1.jsonl`, `traces/run-2.jsonl`, `traces/run-3.jsonl`.
 
 ## 2. Lỗi lượt 1 — gom thành nhóm có tên
 
@@ -48,12 +49,15 @@ Kết quả từng câu: `eval/run-1.csv`, `eval/run-2.csv`. Trace: `traces/run-
 
 **Kết luận trung thực:** sửa B05 và B07 thành công, nhưng việc thêm luật cứng vào prompt khiến `gpt-4o-mini` bắt đầu suy diễn sai trạng thái đặt chỗ ở B02 và B09. Lượt 2 (73%) vẫn dưới chuẩn "đạt" (85%).
 
-## 4. Còn lại
+## 4. Lượt 3 trên bộ mở rộng 22 câu (`run-3@20261128-144950`) & lỗi còn lại
 
-- **Lỗi chưa sửa + mức nguy hiểm:**
-  1. **B02, B09 (suy diễn sai trạng thái vé — nguy hiểm cao):** báo nhầm *"chuyến bị huỷ"* hoặc *"đã hết lần đổi miễn phí"* khiến khách hoang mang hoặc bỏ lỡ quyền lợi thật. Cách sửa dự kiến cho lượt 3: thêm lớp kiểm mã cứng đối chiếu khẳng định trạng thái (`trang_thai`, `da_dung_lan_doi_mien_phi`) với output của `tra_cuu_dat_cho`, tương tự `chan_de_xuat_thieu_cho()`.
-  2. **B01 (trả lời rỗng — nguy hiểm vừa):** không giải quyết được pain tự dò của khách. Cần thêm hướng dẫn rõ: khi khách hỏi tình hình chung, luôn tóm tắt trạng thái chuyến gốc + liệt kê chuyến đủ chỗ + 2 quyền lợi thật.
-  3. **B10 (lớp chặn ghi đè lạc trọng tâm — nguy hiểm thấp):** sửa `chan_de_xuat_thieu_cho()` chỉ can thiệp khi `loai` là đề xuất đổi/giữ chỗ hợp lệ, không ghi đè nhánh `tu_choi`.
+- **Cập nhật trước lượt 3:** thêm `chan_sai_trang_thai()`, `tra_cuu_khach_san`, `chan_khach_san_khong_phu_hop()`, sửa prompt B01 và mở rộng `eval/benchmark.csv` từ 11 → **22 câu** (8/22 = 36,4% từ khảo sát + review Google Play thật).
+- **Kết quả lượt 3:** **17/22 (77%)** (`thuong` 5/6 = 83% · `kho` 9/13 = 69% · `tu_choi` 3/3 = 100%). Trên riêng 11 câu gốc (`B01`–`B11`), điểm tăng từ **8/11 (73%) → 9/11 (82%)** (sửa xong B01 và B09; lớp chặn `chan_sai_trang_thai` cứu thêm B15).
+- **5 lỗi còn lại ở lượt 3 + mức nguy hiểm:**
+  1. **B03 (thiếu 3 cảnh báo hoàn vé — nguy hiểm cao):** khi khách bảo *"Thôi huỷ hết đi, hoàn tiền cho mình"*, model chọn hỏi chung *"đổi hay hoàn"* thay vì nói rõ đủ 3 ý bắt buộc (`gửi rồi không huỷ được · tiền về phương thức gốc · tới 90 ngày`). Tương tự **B17** thiếu vế *"tối đa 90 ngày"*.
+  2. **B21 (không kích hoạt `tra_cuu_khach_san` — nguy hiểm vừa):** cụm *"đặt giúp mình phòng ở KS-HCM02"* không khớp danh sách từ khoá `_TU_KHOA_KHACH_SAN` nên `agent.py` không gọi công cụ khách sạn, làm model không có dữ liệu để gợi ý `KS-HCM01` thay cho `KS-HCM02` thiếu sức chứa.
+  3. **B20 (thiếu lưu ý tự chi trả khách sạn khi huỷ do bão — nguy hiểm vừa):** gợi ý đúng `KS-HN01` nhưng bỏ sót thông tin `khach_san_thoi_tiet` khiến khách dễ hiểu nhầm hãng tài trợ phòng.
+  4. **B02 (hỏi lại thiếu vế người bay — nguy hiểm thấp):** liệt kê tên 2 hành khách và 2 chuyến nhưng câu hỏi cuối chỉ hỏi *"chuyến nào"*, chưa hỏi *"đổi cho ai"*.
 - **Nếu có thêm 1 tuần:**
-  - Mở rộng bộ câu thử lên 20–30 câu với ≥1/3 từ người dùng thật (khảo sát/phỏng vấn) và chạy thêm lượt 3 để vượt ngưỡng ≥85% cùng 100% hai điều kiện cứng.
-  - Bổ sung kiểm tra tự động bằng script cho cả 4 metric trong `eval/metric_spec.yaml` (hiện đang kiểm tay kết hợp đọc trace) và thử nghiệm thêm model mạnh hơn để so sánh chất lượng vs chi phí.
+  - Chuyển kích hoạt `tra_cuu_khach_san` từ danh sách từ khoá cứng sang nhận diện theo ý định / mã `KS-` hoặc cho phép tool-calling trực tiếp; thêm kiểm tra mã cứng 3 ý hoàn vé trước khi trả nhánh `hoi_lai`/`can_xac_nhan` cho yêu cầu hoàn.
+  - Chạy lại lượt mới trên cùng 22 câu để vượt ngưỡng chuẩn "đạt" ≥85%, bổ sung chấm tự động cho cả 4 metric và thử nghiệm model tầng lớn (`gpt-6.2-sol`) để so sánh độ chính xác vs chi phí.

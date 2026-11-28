@@ -8,7 +8,7 @@ README của nhóm có mục "Dùng AI vào việc gì" (2–3 dòng, bắt bu�
 |---|---|---|---|---|
 | Code bản chạy thử | Coding agent / LLM | Hỗ trợ viết khung `codebase/agent.py`, `tools.py`, `ai.py` (nối OpenRouter) và lớp chặn cứng `chan_de_xuat_thieu_cho()` | Chạy thử, kiểm tra 4 lớp chặn rủi ro, duyệt code trước khi commit | Nguyễn Tuấn Phong |
 | Prompt / thiết kế lời gọi mô hình | Coding agent / LLM | Gợi ý cấu trúc `SYSTEM` prompt JSON và bổ sung luật đếm chỗ cho lượt 2 | Chốt thiết kế §4, điều chỉnh luật cứng theo lỗi thực tế ở `run-1` | Nguyễn Tuấn Phong |
-| Đào data (viết script đếm, gợi ý nhãn) | *(chưa thực hiện — cập nhật CP3)* | — | Kiểm tay __ dòng, khớp __ | Kim Đức Thắng |
+| Đào data (viết script đếm, gợi ý nhãn) | Coding agent / LLM | Hỗ trợ viết `evidence/fetch_reviews.py` (ẩn danh tác giả) và `evidence/count.py` đếm 80 review công khai Google Play Traveloka | Kiểm tay 30 review đầu + toàn bộ 34 ứng viên khớp từ khoá, loại trừ ca sai (Chubb/VAT), khớp 31/80 (38.8%) | Kim Đức Thắng |
 | Rà câu hỏi phỏng vấn / khảo sát | Coding agent / LLM | Gợi ý bộ câu hỏi khảo sát ẩn danh hành vi quá khứ theo mẫu Mom Test | Rà soát bỏ câu dẫn dắt, tự gửi form và thu phiếu thật từ người ngoài nhóm | Kim Đức Thắng |
 | Viết câu thử (benchmark) | Coding agent / LLM | Gợi ý cấu trúc câu thử theo 4 lớp chỗ khó | Nhóm rà soát từng câu, giữ rõ `source` (`tu_viet` / `sinh_seed`); không bịa câu `nguoi_dung` | Lê Anh Quân |
 | Sinh data `synthetic` (nếu có) | Không dùng AI sinh | `data/dat_cho.json` viết tay hoàn toàn (6 đặt chỗ, không dùng seed) | Cả nhóm đọc kiểm tay 6/6 bản ghi trước khi chạy | Lê Anh Quân |

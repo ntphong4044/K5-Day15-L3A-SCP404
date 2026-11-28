@@ -1,0 +1,5 @@
+# Reflection — Lê Anh Quân
+
+1. **Vai trò + phần mình làm:** Phụ trách định nghĩa "tốt", dữ liệu chạy thử và đánh giá (`data/DATA_CARD.md`, `data/dat_cho.json`, `eval/metric_spec.yaml`, `eval/benchmark.csv`, `eval/README.md`, `eval/report.md`). Mình chốt 4 metric và chuẩn "đạt" từ CP2, mở rộng bộ câu thử từ 11 lên 22 câu (gồm 8/22 câu từ khảo sát & review thật), chấm cả 3 lượt chạy và ghi chép lỗi có hệ thống.
+2. **AI hỗ trợ mình thế nào:** AI hỗ trợ gợi ý lưới input 4 chiều và chuyển hoá các ca phàn nàn thực tế trên Google Play thành câu thử gắn với `dat_cho.json`. Mình tự đối chiếu từng câu output ở `run-1` → `run-3` với `traces/*.jsonl`, giữ nguyên chuẩn "đạt" đã chốt ở CP2 và ghi trung thực cả các hồi quy (B02, B09 ở `run-2`; B03, B17, B20, B21 ở `run-3`).
+3. **Một câu thử trượt của nhóm và mình học được gì từ nó:** Ở `run-2`, câu **B09** (chuyến bình thường không bị huỷ) bị hồi quy từ đạt sang trượt vì thêm luật cứng về đếm chỗ khiến model suy diễn nhầm chuyến đã bị huỷ. Bài học lớn nhất là mọi lần sửa prompt đều có thể gây hồi quy ở nhánh khác — luôn phải chạy lại **trọn bộ** câu thử chứ không chỉ kiểm tra lại mỗi câu vừa sửa.

@@ -30,4 +30,10 @@ Seed: không dùng (dữ liệu viết tay, không sinh ngẫu nhiên). Người
 
 ## Dataset 2 · `evidence/` — bằng chứng pain
 
-Chưa có. Ở CP2 nhóm chưa đào review và chưa phỏng vấn ai. Ghi ở đây khi có, kèm link nguồn và ngày xem.
+1. **Review công khai Google Play (`evidence/reviews_raw.json`, xem `28/11/2026`):**
+   - **Nguồn:** 80 review mới nhất mọi mức sao (1–5★) của ứng dụng Traveloka VN (`https://play.google.com/store/apps/details?id=com.traveloka.android&hl=vi&gl=VN`), từ `2026-08-01` đến `2026-11-27`.
+   - **Xử lý & ẩn danh:** tải bằng `evidence/fetch_reviews.py` (loại bỏ hoàn toàn tên tác giả, chỉ giữ ngày, số sao, nội dung, link); gắn nhãn & đếm bằng script chạy lại được `evidence/count.py` → `31/80 (38.8%)` liên quan pain C3.
+2. **Khảo sát người dùng (`evidence/survey/results.csv`, mở `27/11/2026`):**
+   - **Nguồn:** Google Form (`evidence/survey/questions.md`), `n = 4` phiếu hợp lệ ngoài nhóm.
+   - **Xử lý & ẩn danh:** không thu email/họ tên; đã xoá cột 10 (tuỳ chọn liên hệ) trước khi lưu `results.csv` vào repo.
+3. **Dùng cho bộ câu thử (`eval/benchmark.csv`):** 8/22 câu (`B12`–`B19`) lấy trực tiếp từ câu gõ mở đầu trong khảo sát (`nguoi_dung`) và tình huống thật trong review Google Play (`data_that`).

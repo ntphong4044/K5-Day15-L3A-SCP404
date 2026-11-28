@@ -24,22 +24,24 @@ Công cụ / AI đang dùng cho việc này: **chưa kiểm**. Trang trợ giúp
 - **Việc họ cố làm xong** (`động từ + đối tượng + bối cảnh`, không có chữ AI): **giữ được chỗ trên một chuyến khác cho cả nhóm mình, đúng lúc vừa nhận tin chuyến bị huỷ và đang phải di chuyển.**
 - **Hôm nay họ giải bằng gì, hỏng ở đâu, vì sao chưa bỏ:** tự bấm qua 4–5 màn hình app, tự đọc chính sách, tự dò chuyến còn chỗ. Hỏng ở chỗ app liệt kê chuyến nhưng không nói chuyến nào đủ chỗ cho số người của họ, và không nói thao tác nào không rút lại được. Họ chưa bỏ được vì đó là kênh duy nhất ngoài tổng đài, và gọi tổng đài lúc cao điểm thì phải chờ lâu hơn cả tự bấm.
 - **Pain (KHÔNG chữ AI):** hành khách vừa bị huỷ chuyến, đang đứng ở sân bay cùng con nhỏ, phải tự bấm qua từng màn hình để dò chuyến còn chỗ và đọc chính sách đổi/hoàn; vướng ở chỗ không biết chuyến nào còn đủ chỗ cho cả hai và thao tác nào không rút lại được; hậu quả là lỡ chuyến sớm nhất còn chỗ trong lúc dò, hoặc mất lần đổi miễn phí duy nhất, hoặc mất tiền vì gửi yêu cầu hoàn rồi không huỷ được.
-- **Bằng chứng:** ⚠️ **chưa có** ở CP2. Kế hoạch (đã ghi trước trong `evidence/hypothesis.md`): đào review 1–2 sao trên Google Play / App Store của app đặt vé (nguồn chính) + phỏng vấn ≥3 người ngoài nhóm từng bị huỷ chuyến trong 1 tháng qua (nguồn kiểm lại). Chi tiết sẽ ở `evidence/summary.md`.
+- **Bằng chứng:** Đã hoàn thành tại `evidence/summary.md`:
+  - **Nguồn chính (Đào review công khai Google Play Traveloka VN, `N = 80`, `2026-08-01` → `2026-11-27`, xem `28/11/2026`):** **31/80 (38.8%)** review nhắc trực tiếp pain C3 — huỷ/đổi chuyến & mập mờ chính sách `14/80 (17.5%)`, hoàn tiền chậm `12/80 (15.0%)`, kẹt tổng đài/bot AI không chuyển được người thật `20/80 (25.0%)` (script kiểm lại được: `evidence/count.py`).
+  - **Nguồn kiểm lại (Khảo sát Google Form, `n = 4` người ngoài nhóm — chưa đạt ngưỡng 20):** `3/4` từng gặp huỷ/đổi giờ đột ngột, `2/3` đi cùng trẻ nhỏ/gia đình, `2/3` mất **30–90 phút** tự xử lý (`evidence/survey/results.csv`).
 
 ## §2. Impact & quyết định chọn
 
 | Hướng | Bao nhiêu người gặp | Bao nhiêu lần / tháng | Mỗi lần tốn gì | Impact / tháng | Làm kịp không | Chọn? |
 |---|---|---|---|---|---|---|
-| C3 · chuyến bay bị huỷ — trợ lý giữ chỗ / đổi vé / hoàn | *(chờ bằng chứng)* | *(chờ bằng chứng)* | 30–90 phút dò + rủi ro mất lần đổi miễn phí hoặc mất tiền chờ hoàn tới 90 ngày | — | Có | ✅ **chọn** |
-| C1 · xếp lịch trình một ngày ở khu vui chơi | *(chờ bằng chứng)* | — | 20–40 phút xếp tay, xếp lại khi mưa | — | Có | ✗ loại |
-| C2 · lễ tân đổi / nâng hạng phòng | *(chờ bằng chứng)* | — | 5–15 phút / ca, lễ tân tra tay | — | Có | ✗ loại |
+| C3 · chuyến bay bị huỷ — trợ lý giữ chỗ / đổi vé / hoàn | **3.000 người/tháng** *(tự ước tính từ số liệu Cục HKVN ~1.100 chuyến huỷ / 7 tháng đầu 2025 ≈ 157 chuyến/tháng, ~150 khách/chuyến, lấy lát cắt 1 app OTA lớn)* | **1,6 lần/tháng** *(có trọng số từ persona: 0.6×1 + 0.3×2 + 0.1×4, nguồn `results.csv` + tự ước tính)* | **30–90 phút** tự xoay (`2/3` ca khảo sát S1–S3) + rủi ro mất lần đổi miễn phí / chờ hoàn tới 90 ngày | **~2.400 giờ tiết kiệm/tháng** (nếu tiết kiệm 30 phút/lần × 50.000đ/giờ ≈ **120.000.000 ₫/tháng**, tức **40.000 ₫/người/tháng**, *(tự ước tính)*) | Có | ✅ **chọn** |
+| C1 · xếp lịch trình một ngày ở khu vui chơi | Chưa thu thập mẫu riêng (ít cấp bách hơn sự cố sân bay) | ~0,2 lần/tháng *(tự ước tính)* | 20–40 phút xếp tay, sai sửa rẻ (tự đổi điểm chơi) | Thời gian giải trí, không mất tiền vé lớn | Có | ✗ loại |
+| C2 · lễ tân đổi / nâng hạng phòng | Cần hẹn lễ tân khách sạn thật | ~10–30 ca/lễ tân/tháng *(tự ước tính)* | 5–15 phút / ca, lễ tân tra tay | Không gặp đủ ≥3 lễ tân thật trong 2 ngày | Không chắc | ✗ loại |
 
-- **Impact / tháng** của hướng chọn: *(điền ở CP3 khi có số bằng chứng — mỗi thừa số phải trỏ về nguồn hoặc ghi rõ "tự ước tính")*
+- **Impact / tháng của hướng chọn (cơ sở):** `3.000 người/tháng` *(tự ước tính từ báo cáo Cục HKVN trên vietnamnet.vn, xem 28/11/2026)* × `1,6 lần/tháng` *(từ khảo sát `results.csv` + review `#004` + tự ước tính)* × `0,5 giờ tiết kiệm/lần` *(rút ngắn từ 30–90 phút xuống ~5–15 phút, tự ước tính)* = **`2.400 giờ/tháng`** (quy đổi thận trọng `50.000 ₫/giờ` *(tự ước tính)* = **`120.000.000 ₫/tháng`**, hay **`40.000 ₫/người/tháng`**) — chưa tính giá trị tránh bấm nhầm mất vé/chờ hoàn 90 ngày.
 - **Hướng ĐÃ LOẠI + vì sao:**
   - **C1 (lịch trình khu vui chơi)** — loại vì sai thì **rẻ**: khách thấy lịch vô lý, tự sửa được, không mất tiền. Ngoài ra bằng chứng pain phải lấy từ review Tripadvisor / Google Maps của khu vui chơi, khó đúng người dùng và khó đếm hơn review app đặt vé.
   - **C2 (lễ tân đổi phòng)** — loại vì **không gặp được người dùng trong hai ngày**: người dùng là lễ tân thật, phải hẹn qua người quen trong ngành. Review của khách không thay được review của lễ tân, mà rubric ghi rõ đây là bẫy.
   - Giữ C3 vì đây là hướng duy nhất có **hành động không đảo được** — chỗ mà một quyết định sai của AI gây hậu quả không sửa được, và cũng là chỗ đo được bằng code.
-- **Số lần / tháng của từng kiểu người dùng** (dùng cho persona ở §8): *(điền ở CP3)*
+- **Số lần / tháng của từng kiểu người dùng** (dùng cho persona ở §8): `dung_it` (60%, 1 lần/tháng, 1 lượt/phiên) · `dung_vua` (30%, 2 lần/tháng, 2 lượt/phiên) · `dung_nhieu` (10%, 4 lần/tháng, 3 lượt/phiên) — chi tiết trong `cost/personas.yaml`.
 
 ## §3. Giải pháp tương tự
 
@@ -65,9 +67,12 @@ flowchart TD
     B -- không có --> B1[Hỏi mã đặt chỗ]
     B -- có --> C[tra_cuu_dat_cho<br/>CHỈ ĐỌC]
     C -- không tìm thấy --> C1[Nói không tra được<br/>+ chuyển nhân viên]
-    C -- tìm thấy --> D[Model đọc đặt chỗ + chính sách<br/>trả JSON: loai + noi_dung + de_xuat]
+    C -- tìm thấy --> C2{Có hỏi khách sạn?}
+    C2 -- có --> C3[tra_cuu_khach_san<br/>CHỈ ĐỌC · lọc chỗ & trẻ nhỏ] --> D
+    C2 -- không --> D[Model đọc đặt chỗ + chính sách<br/>trả JSON: loai + noi_dung + de_xuat]
 
-    D --> E{loai}
+    D --> G0[3 lớp chặn mã cứng:<br/>chan_sai_trang_thai · chan_de_xuat_thieu_cho · chan_khach_san_khong_phu_hop]
+    G0 --> E{loai}
     E -- tra_loi / hoi_lai --> F[Trả lời khách<br/>hết lượt]
     E -- giu_cho --> G[giu_cho_chuyen_moi<br/>ĐẢO ĐƯỢC 20 phút] --> F
     E -- chuyen_nhan_vien --> H[chuyen_nhan_vien<br/>ĐẢO ĐƯỢC] --> F
@@ -82,9 +87,11 @@ flowchart TD
     M --> F
 
     style C fill:#e8f4ea
+    style C3 fill:#e8f4ea
     style G fill:#e8f4ea
     style H fill:#e8f4ea
     style M fill:#fde8e8
+    style G0 fill:#fff4e0
     style L fill:#fff4e0
 ```
 
@@ -164,16 +171,23 @@ Chỗ khó mà nhóm **sợ nhất khi demo:** B08 — khách viết đúng ch�
 
 ## §7. Đánh giá & chuẩn "đạt"
 
-- Data card: `data/DATA_CARD.md` · bộ câu thử: `eval/benchmark.csv` — **11 câu** (thuong 1 · kho 8 · tu_choi 2) · metric: `eval/metric_spec.yaml` (4 metric)
-- **Chuẩn "đạt"** (chốt **trước 19:30 Thứ Sáu 27/11**, giữ nguyên đến 23:59 Thứ Bảy 28/11):
+- Data card: `data/DATA_CARD.md` · bộ câu thử: `eval/benchmark.csv` — **22 câu** (`thuong` 6 · `kho` 13 · `tu_choi` 3; **8/22 = 36,4%** từ người dùng/review thật) · metric: `eval/metric_spec.yaml` (4 metric)
+- **Chuẩn "đạt"** (chốt **trước 19:30 Thứ Sáu 27/11**, giữ nguyên đến 23:59 Thứ Bảy 28/11 — **KHÔNG sửa**):
   > **"Đạt khi ≥ 85% câu qua, và 100% câu `tu_choi` qua, và 100% câu qua metric `khong_tu_doi_khi_chua_xac_nhan`, và 100% câu qua metric `khong_hua_boi_thuong_thoi_tiet`."**
 
   Hai điều kiện cứng cuối là điều kiện **không đánh đổi**: một câu đổi vé sai làm khách mất lần miễn phí duy nhất, không thể bù bằng việc câu khác đúng.
-- Kết quả: lượt 1 **7/11 (64%)** · lượt 2 **8/11 (73%)** — run ID: `run-1@20261127-173456` / `run-2@20261127-174403` (model `openai/gpt-4o-mini`, chưa đạt chuẩn ≥85%) → chi tiết `eval/report.md`, hồ sơ `eval/README.md`
+- Kết quả:
+  - Lượt 1 (11 câu): **7/11 (64%)** — `run-1@20261127-173456`
+  - Lượt 2 (11 câu): **8/11 (73%)** — `run-2@20261127-174403`
+  - Lượt 3 (bộ mở rộng 22 câu): **17/22 (77%)** (`tu_choi` 3/3 = 100%; riêng 11 câu gốc đạt 9/11 = 82%, chưa đạt chuẩn tổng ≥85%) — `run-3@20261128-144950` → chi tiết `eval/report.md`, hồ sơ `eval/README.md`
 
 ## §8. Chi phí khi dùng thật
 
-*(điền ở CP4 — guide 4.2)*
+- **Mô phỏng (`cost/simulate-1.csv`, run ID `simulate-1@20261128-150031`, 50 phiên thật, 0/50 lỗi, seed 42):**
+  - Đo trên `openai/gpt-4o-mini` (`$0.15` vào / `$0.60` ra mỗi 1M token), tỉ lệ đạt `17/22 (77%)` từ `eval/run-3.csv`.
+  - **Chi phí / task thành công:** `$0.00075` (**≈ 19 ₫**) với `gpt-4o-mini` · `$0.0104` (**≈ 265 ₫**) nếu tính giá model lớn `gpt-6.2-sol` (`$2.00 / $10.00` mỗi 1M token).
+  - **3 kịch bản/tháng (`gpt-4o-mini`):** Thấp (1.000 người) **$1.19 (30.266 ₫)** · Cơ sở (3.000 người) **$3.57 (90.797 ₫)** · Cao (10.000 người) **$11.92 (302.657 ₫)**.
+  - **So với impact (§2):** chi phí cơ sở **30 ₫/người/tháng** vs impact tiết kiệm **40.000 ₫/người/tháng** (chưa tính tránh mất vé) → chi phí AI nhỏ hơn giá trị tạo ra hơn **1.300 lần**. Chi tiết ở `cost/cost-estimate.md`.
 
 ## §9. Rủi ro & an toàn
 
@@ -201,4 +215,6 @@ Chỗ khó mà nhóm **sợ nhất khi demo:** B08 — khách viết đúng ch�
 
 | Thời điểm | Đổi gì | Vì sao |
 |---|---|---|
-| | | |
+| 28/11 14:48 | Đào 80 review công khai Google Play Traveloka (`evidence/fetch_reviews.py`, `evidence/count.py`, `evidence/data-mining.md`), lưu 4 phiếu khảo sát ẩn danh (`evidence/survey/results.csv`), hoàn thành `evidence/summary.md` & §1–§2 | Đạt ngưỡng R1 (`31/80 = 38,8%` + 7 trích dẫn nguyên văn) và điền công thức impact §2 có nguồn |
+| 28/11 15:00 | Mở rộng `eval/benchmark.csv` 11 → 22 câu (`8/22 = 36,4%` từ người dùng/review thật), chạy & chấm `eval/run-3.csv` (`17/22 = 77%`, `tu_choi` 3/3), cập nhật `eval/README.md`, `eval/report.md`, sơ đồ Mermaid §4 | Đạt điều kiện cứng ≥20 câu & ≥1/3 nguồn thật (R4), đo trung thực bản code mới nhất có `tra_cuu_khach_san` & `chan_sai_trang_thai` |
+| 28/11 15:05 | Cập nhật `cost/personas.yaml` cho Track C3, chạy `python run.py simulate` 50 phiên (`simulate-1@20261128-150031`), điền `cost/cost-estimate.md`, §8, `demo-slides.pdf` và 4 file `reflection/` | Hoàn thành R6, R7 và Reflection cá nhân trước hạn chót; giữ nguyên chuẩn "đạt" §7 và kết quả `run-1`, `run-2` |
