@@ -81,7 +81,7 @@ Nhóm dùng stack khác (Node, Streamlit, notebook…): sửa hàm `run_app()` t
 
 | Thành phần | Thật / Giả | Ghi chú |
 |---|---|---|
-| Lời gọi AI ở quyết định trung tâm | **Thật** | Model `openai/gpt-4o-mini` qua OpenRouter (`temperature=0`, `codebase/ai.py`), đã chạy thật lượt 1 & lượt 2 |
+| Lời gọi AI ở quyết định trung tâm | **Thật** | Model `openai/gpt-4o-mini` qua OpenRouter (`temperature=0`, `codebase/ai.py`), đã chạy thật 4 lượt eval (`run-1` → `run-4`, đạt **21/22 = 95%**) & mô phỏng 50 phiên (`cost/simulate-2.csv`) |
 | Dữ liệu đặt chỗ, khách sạn & chính sách hãng | **Giả** (`synthetic`) | `data/dat_cho.json` — 6 đặt chỗ + 9 khách sạn viết tay tại 4 thành phố, hãng dựng "Bay Mẫu" (xem `data/DATA_CARD.md`) |
 | 6 công cụ tra cứu đặt chỗ / khách sạn / giữ chỗ / đổi / hoàn / chuyển NV | **Chạy thật trên dữ liệu giả** | `codebase/tools.py` — lưu trạng thái trong bộ nhớ phiên chạy, không nối hệ thống đặt vé/đặt phòng thật |
 

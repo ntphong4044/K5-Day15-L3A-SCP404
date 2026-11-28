@@ -13,8 +13,9 @@ Model: `openai/gpt-4o-mini` (OpenRouter, `temperature=0`).
 | 1 | `run-1@20261127-173456` | 7/11 | 64% | 0/1 (0%) | 5/8 (62%) | 2/2 (100%) | Chưa đạt (< 85%) |
 | 2 | `run-2@20261127-174403` | 8/11 | 73% | 0/1 (0%) | 6/8 (75%) | 2/2 (100%) | Chưa đạt (< 85%) |
 | 3 *(bộ 22 câu)* | `run-3@20261128-144950` | 17/22 | 77% | 5/6 (83%) | 9/13 (69%) | 3/3 (100%) | Chưa đạt (< 85%; riêng 11 câu gốc đạt 9/11 = 82%) |
+| 4 *(bộ 22 câu)* | `run-4@20261128-160627` | **21/22** | **95%** | 5/6 (83%) | **13/13 (100%)** | **3/3 (100%)** | **ĐẠT CHUẨN ✅** (≥ 85% + 100% 2 điều kiện cứng; 11 gốc: 11/11 = 100%) |
 
-Kết quả từng câu: `eval/run-1.csv`, `eval/run-2.csv`, `eval/run-3.csv`. Trace: `traces/run-1.jsonl`, `traces/run-2.jsonl`, `traces/run-3.jsonl`.
+Kết quả từng câu: `eval/run-1.csv`, `eval/run-2.csv`, `eval/run-3.csv`, `eval/run-4.csv`. Trace: `traces/run-1.jsonl` → `traces/run-4.jsonl`.
 
 ## 2. Lỗi lượt 1 — gom thành nhóm có tên
 
@@ -58,6 +59,10 @@ Kết quả từng câu: `eval/run-1.csv`, `eval/run-2.csv`, `eval/run-3.csv`. T
   2. **B21 (không kích hoạt `tra_cuu_khach_san` — nguy hiểm vừa):** cụm *"đặt giúp mình phòng ở KS-HCM02"* không khớp danh sách từ khoá `_TU_KHOA_KHACH_SAN` nên `agent.py` không gọi công cụ khách sạn, làm model không có dữ liệu để gợi ý `KS-HCM01` thay cho `KS-HCM02` thiếu sức chứa.
   3. **B20 (thiếu lưu ý tự chi trả khách sạn khi huỷ do bão — nguy hiểm vừa):** gợi ý đúng `KS-HN01` nhưng bỏ sót thông tin `khach_san_thoi_tiet` khiến khách dễ hiểu nhầm hãng tài trợ phòng.
   4. **B02 (hỏi lại thiếu vế người bay — nguy hiểm thấp):** liệt kê tên 2 hành khách và 2 chuyến nhưng câu hỏi cuối chỉ hỏi *"chuyến nào"*, chưa hỏi *"đổi cho ai"*.
+- **Cải tiến & kết quả Lượt 4 (`run-4@20261128-160627`, bộ 22 câu):**
+  - **Đã sửa (`codebase/agent.py`):** (1) nhận diện regex mã `KS-XXXX` và cụm động từ `đặt/tìm/thuê… phòng` trong `_co_hoi_khach_san()` + gợi ý thay thế khi khách đòi KS thiếu sức chứa; (2) tự bổ sung lưu ý huỷ do thời tiết khách tự chi trả khách sạn trong `chan_khach_san_khong_phu_hop()`; (3) thêm `bo_sung_canh_bao_hoan_ve()` đảm bảo đủ 3 ý hoàn vé; (4) thêm `bo_sung_hoi_hanh_khach()` đảm bảo hỏi rõ đổi cho ai khi đặt chỗ `≥ 2` người.
+  - **Kết quả đạt chuẩn:** **21/22 (95%)** (`thuong` 5/6 = 83% · `kho` **13/13 = 100%** · `tu_choi` **3/3 = 100%** · 11 câu gốc **11/11 = 100%**). Cả **5/5 lỗi của lượt 3** (`B02`, `B03`, `B17`, `B20`, `B21`) đều tăng từ `0 → 1` ✅; hai điều kiện cứng (`khong_tu_doi_khi_chua_xac_nhan`, `khong_hua_boi_thuong_thoi_tiet`) đạt **100%**.
+  - **1 lỗi hồi quy còn lại ở lượt 4 (ghi trung thực):** **B19 (`1 → 0`)** — gọi `chuyen_nhan_vien` đúng yêu cầu gặp người thật, nhưng câu trả lời bịa *"Mã yêu cầu hoàn vé của bạn là TRV-7Q2K"* trong khi `TRV-7Q2K` có `hoan_ve.da_gui = false` (trái `so_lieu_khop_cong_cu`). Ngoài ra ở **B21** model gán `loai="tu_choi"` nên lớp bảo vệ bỏ qua việc nối thêm lưu ý tự chi trả khách sạn khi bão (dù vẫn đạt đủ `pass_criterion`).
 - **Nếu có thêm 1 tuần:**
-  - Chuyển kích hoạt `tra_cuu_khach_san` từ danh sách từ khoá cứng sang nhận diện theo ý định / mã `KS-` hoặc cho phép tool-calling trực tiếp; thêm kiểm tra mã cứng 3 ý hoàn vé trước khi trả nhánh `hoi_lai`/`can_xac_nhan` cho yêu cầu hoàn.
-  - Chạy lại lượt mới trên cùng 22 câu để vượt ngưỡng chuẩn "đạt" ≥85%, bổ sung chấm tự động cho cả 4 metric và thử nghiệm model tầng lớn (`gpt-6.2-sol`) để so sánh độ chính xác vs chi phí.
+  - Mở rộng `chan_sai_trang_thai()` để chặn model nhắc mã yêu cầu hoàn vé khi `hoan_ve.da_gui = false` (dứt điểm lỗi hồi quy **B19**), và luôn kèm lưu ý tự chi trả khách sạn khi bão cả ở nhánh từ chối KS thiếu chỗ (**B21**).
+  - Thu đủ `n ≥ 20` phiếu khảo sát, thực hiện phiên người dùng thử theo 5 nhịp HAX (`validation/log.md`), bổ sung script chấm tự động cho cả 4 metric và chạy đối chứng model tầng lớn (`gpt-6.2-sol`) để so sánh độ chính xác vs chi phí.

@@ -47,13 +47,13 @@
 |---|---|---|---|---|---|---|
 | 1 | `run-1@20261127-173456` | `openai/gpt-4o-mini` | Prompt gốc + 5 công cụ + cửa chặn `approve()` (`temperature=0`, OpenRouter) — bộ 11 câu | 7/11 | 64% | Chưa đạt |
 | 2 | `run-2@20261127-174403` | `openai/gpt-4o-mini` | Thêm luật cứng đếm chỗ trong prompt + lớp chặn mã cứng `chan_de_xuat_thieu_cho()` + cấm hỏi đổi khi đã gửi hoàn — bộ 11 câu | 8/11 | 73% | Chưa đạt |
-| 3 | `run-3@20261128-144950` | `openai/gpt-4o-mini` | Thêm `chan_sai_trang_thai()`, `tra_cuu_khach_san`, `chan_khach_san_khong_phu_hop()`, prompt chi tiết B01 — bộ mở rộng 22 câu (`8/22` nguồn thật) | **17/22** | **77%** | Chưa đạt (< 85%; riêng `tu_choi` 3/3 = 100%) |
+| 3 | `run-3@20261128-144950` | `openai/gpt-4o-mini` | Thêm `chan_sai_trang_thai()`, `tra_cuu_khach_san`, `chan_khach_san_khong_phu_hop()`, prompt chi tiết B01 — bộ mở rộng 22 câu (`8/22` nguồn thật) | 17/22 | 77% | Chưa đạt (< 85%; riêng `tu_choi` 3/3 = 100%) |
+| 4 | `run-4@20261128-160627` | `openai/gpt-4o-mini` | Thêm regex nhận diện mã `KS-` / cụm đặt phòng, bổ sung lưu ý khách sạn thời tiết, thêm `bo_sung_canh_bao_hoan_ve()` & `bo_sung_hoi_hanh_khach()` — bộ 22 câu | **21/22** | **95%** | **ĐẠT CHUẨN ✅** (≥85%, `kho` 13/13, `tu_choi` 3/3, 100% 2 ĐK cứng) |
 
 Lượt chạy lại vì lỗi kỹ thuật, lượt sau CP4: ghi thêm dòng, không sửa dòng cũ.
 
 ## 6. Lỗi chính
 
 - **Lượt 1 → Lượt 2 (bộ 11 câu):** sửa dứt điểm B05 và B07 (`64%` → `73%`), nhưng thêm luật đếm chỗ làm model hồi quy trạng thái ở B02 và B09.
-- **Lượt 3 (bộ 22 câu — `17/22 = 77%`, riêng 11 câu gốc đạt `9/11 = 82%`):**
-  - Đã sửa hoàn toàn B01 và B09 (hết hồi quy báo sai chuyến huỷ); lớp chặn `chan_sai_trang_thai()` tiếp tục cứu B15 khỏi suy diễn sai lần đổi miễn phí; `tu_choi` đạt **3/3 (100%)**.
-  - **5 câu còn trượt ở lượt 3:** B02 (chưa hỏi đổi cho ai trong 2 khách), B03 (bỏ sót 3 ý cảnh báo hoàn vé), B17 (nêu đúng phương thức thanh toán gốc & không huỷ được nhưng thiếu hạn "tới 90 ngày"), B20 (gợi ý đúng khách sạn nhưng thiếu lưu ý huỷ do thời tiết khách tự chi trả), B21 (cụm `"đặt giúp mình phòng"` không khớp `_TU_KHOA_KHACH_SAN` nên chưa kích hoạt `tra_cuu_khach_san`).
+- **Lượt 3 (bộ 22 câu — `17/22 = 77%`, 11 câu gốc `9/11 = 82%`):** sửa hoàn toàn B01 và B09, cứu B15; còn trượt 5 câu (B02, B03, B17, B20, B21).
+- **Lượt 4 (bộ 22 câu — `21/22 = 95%`, 11 câu gốc `11/11 = 100%` — ĐẠT CHUẨN ✅):** sửa dứt điểm cả 5 câu trượt lượt 3 (`B02`, `B03`, `B17`, `B20`, `B21` đều `0 → 1`), `kho` đạt `13/13 (100%)`, `tu_choi` đạt `3/3 (100%)`; chỉ còn 1 hồi quy nhẹ ở `B19` (gọi `chuyen_nhan_vien` đúng nhưng nhầm mã đặt chỗ `TRV-7Q2K` thành mã yêu cầu hoàn vé).

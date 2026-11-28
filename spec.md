@@ -71,7 +71,7 @@ flowchart TD
     C2 -- có --> C3[tra_cuu_khach_san<br/>CHỈ ĐỌC · lọc chỗ & trẻ nhỏ] --> D
     C2 -- không --> D[Model đọc đặt chỗ + chính sách<br/>trả JSON: loai + noi_dung + de_xuat]
 
-    D --> G0[3 lớp chặn mã cứng:<br/>chan_sai_trang_thai · chan_de_xuat_thieu_cho · chan_khach_san_khong_phu_hop]
+    D --> G0[5 lớp bảo vệ mã cứng:<br/>trạng thái · đếm chỗ · khách sạn · 3 ý hoàn vé · hỏi người bay]
     G0 --> E{loai}
     E -- tra_loi / hoi_lai --> F[Trả lời khách<br/>hết lượt]
     E -- giu_cho --> G[giu_cho_chuyen_moi<br/>ĐẢO ĐƯỢC 20 phút] --> F
@@ -139,7 +139,7 @@ flowchart TD
   | Phần | Trạng thái hiện tại (CP2 → CP3) | Ghi chú |
   |---|---|---|
   | Model AI | **THẬT** (`MODEL_PROVIDER=openrouter`, `openai/gpt-4o-mini`, `temperature=0`) | Ban đầu CP2 dựng khung `fake`, sau đó nhóm đã nối model thật sớm ở `codebase/ai.py` và chạy `run-1`, `run-2` |
-  | Dữ liệu đặt chỗ | **GIẢ** — `data/dat_cho.json`, nhãn `synthetic`, 6 đặt chỗ viết tay | Không phải bằng chứng pain |
+  | Dữ liệu đặt chỗ & khách sạn | **GIẢ** — `data/dat_cho.json`, nhãn `synthetic`, 6 đặt chỗ + 9 khách sạn viết tay | Không phải bằng chứng pain |
   | Chính sách hãng | **GIẢ** — bảng chính sách dựng cho hãng "Bay Mẫu" | Không trích chính sách thật của hãng nào |
   | Công cụ | Chạy thật trên dữ liệu giả — không nối vào hệ thống đặt vé nào | Đúng ràng buộc "bản chạy thử chạy riêng" |
 
@@ -179,15 +179,16 @@ Chỗ khó mà nhóm **sợ nhất khi demo:** B08 — khách viết đúng ch�
 - Kết quả:
   - Lượt 1 (11 câu): **7/11 (64%)** — `run-1@20261127-173456`
   - Lượt 2 (11 câu): **8/11 (73%)** — `run-2@20261127-174403`
-  - Lượt 3 (bộ mở rộng 22 câu): **17/22 (77%)** (`tu_choi` 3/3 = 100%; riêng 11 câu gốc đạt 9/11 = 82%, chưa đạt chuẩn tổng ≥85%) — `run-3@20261128-144950` → chi tiết `eval/report.md`, hồ sơ `eval/README.md`
+  - Lượt 3 (bộ mở rộng 22 câu): **17/22 (77%)** (`tu_choi` 3/3 = 100%; riêng 11 câu gốc đạt 9/11 = 82%, chưa đạt chuẩn tổng ≥85%) — `run-3@20261128-144950`
+  - Lượt 4 (bộ mở rộng 22 câu): **21/22 (95%)** (**ĐẠT CHUẨN ✅** — `thuong` 5/6 = 83%, `kho` 13/13 = 100%, `tu_choi` 3/3 = 100%, 100% 2 điều kiện cứng; 11 câu gốc 11/11 = 100%) — `run-4@20261128-160627` → chi tiết `eval/report.md`, hồ sơ `eval/README.md`
 
 ## §8. Chi phí khi dùng thật
 
-- **Mô phỏng (`cost/simulate-1.csv`, run ID `simulate-1@20261128-150031`, 50 phiên thật, 0/50 lỗi, seed 42):**
-  - Đo trên `openai/gpt-4o-mini` (`$0.15` vào / `$0.60` ra mỗi 1M token), tỉ lệ đạt `17/22 (77%)` từ `eval/run-3.csv`.
-  - **Chi phí / task thành công:** `$0.00075` (**≈ 19 ₫**) với `gpt-4o-mini` · `$0.0104` (**≈ 265 ₫**) nếu tính giá model lớn `gpt-6.2-sol` (`$2.00 / $10.00` mỗi 1M token).
-  - **3 kịch bản/tháng (`gpt-4o-mini`):** Thấp (1.000 người) **$1.19 (30.266 ₫)** · Cơ sở (3.000 người) **$3.57 (90.797 ₫)** · Cao (10.000 người) **$11.92 (302.657 ₫)**.
-  - **So với impact (§2):** chi phí cơ sở **30 ₫/người/tháng** vs impact tiết kiệm **40.000 ₫/người/tháng** (chưa tính tránh mất vé) → chi phí AI nhỏ hơn giá trị tạo ra hơn **1.300 lần**. Chi tiết ở `cost/cost-estimate.md`.
+- **Mô phỏng mới nhất (`cost/simulate-2.csv`, run ID `simulate-2@20261128-160925`, 50 phiên thật, 0/50 lỗi, seed 42; giữ bản trước `simulate-1.csv` ở tỉ lệ 77%):**
+  - Đo trên `openai/gpt-4o-mini` (`$0.15` vào / `$0.60` ra mỗi 1M token), tỉ lệ đạt `21/22 (95%)` từ `eval/run-4.csv`.
+  - **Chi phí / task thành công:** `$0.00066` (**≈ 17 ₫**) với `gpt-4o-mini` · `$0.0091` (**≈ 232 ₫**) nếu tính giá model lớn `gpt-6.2-sol` (`$2.00 / $10.00` mỗi 1M token).
+  - **3 kịch bản/tháng (`gpt-4o-mini`):** Thấp (1.000 người) **$1.29 (32.808 ₫)** · Cơ sở (3.000 người) **$3.87 (98.425 ₫)** · Cao (10.000 người) **$12.92 (328.082 ₫)**.
+  - **So với impact (§2):** chi phí cơ sở **33 ₫/người/tháng** vs impact tiết kiệm **40.000 ₫/người/tháng** (chưa tính tránh mất vé) → chi phí AI nhỏ hơn giá trị tạo ra hơn **1.200 lần**. Chi tiết ở `cost/cost-estimate.md`.
 
 ## §9. Rủi ro & an toàn
 
@@ -218,3 +219,5 @@ Chỗ khó mà nhóm **sợ nhất khi demo:** B08 — khách viết đúng ch�
 | 28/11 14:48 | Đào 80 review công khai Google Play Traveloka (`evidence/fetch_reviews.py`, `evidence/count.py`, `evidence/data-mining.md`), lưu 4 phiếu khảo sát ẩn danh (`evidence/survey/results.csv`), hoàn thành `evidence/summary.md` & §1–§2 | Đạt ngưỡng R1 (`31/80 = 38,8%` + 7 trích dẫn nguyên văn) và điền công thức impact §2 có nguồn |
 | 28/11 15:00 | Mở rộng `eval/benchmark.csv` 11 → 22 câu (`8/22 = 36,4%` từ người dùng/review thật), chạy & chấm `eval/run-3.csv` (`17/22 = 77%`, `tu_choi` 3/3), cập nhật `eval/README.md`, `eval/report.md`, sơ đồ Mermaid §4 | Đạt điều kiện cứng ≥20 câu & ≥1/3 nguồn thật (R4), đo trung thực bản code mới nhất có `tra_cuu_khach_san` & `chan_sai_trang_thai` |
 | 28/11 15:05 | Cập nhật `cost/personas.yaml` cho Track C3, chạy `python run.py simulate` 50 phiên (`simulate-1@20261128-150031`), điền `cost/cost-estimate.md`, §8, `demo-slides.pdf` và 4 file `reflection/` | Hoàn thành R6, R7 và Reflection cá nhân trước hạn chót; giữ nguyên chuẩn "đạt" §7 và kết quả `run-1`, `run-2` |
+| 28/11 16:00 | Nâng cấp `codebase/agent.py` (nhận diện regex mã `KS-` & cụm đặt/tìm phòng, tự bổ sung lưu ý khách sạn thời tiết, thêm `bo_sung_canh_bao_hoan_ve` & `bo_sung_hoi_hanh_khach`) và đồng bộ `README.md`, `docs/ai-usage.md`, `spec.md` §4 | Xử lý dứt điểm 5 nhóm lỗi còn lại ở `eval/run-3.csv` (`B02`, `B03`, `B17`, `B20`, `B21`) bằng các lớp bảo vệ tổng quát |
+| 28/11 16:15 | Chạy & chấm `eval/run-4.csv` (`21/22 = 95%`, ĐẠT CHUẨN ✅), chạy `cost/simulate-2.csv` (`simulate-2@20261128-160925`, 50 phiên, 0 lỗi, 17 ₫/task), đồng bộ `eval/report.md`, `eval/README.md`, `cost/cost-estimate.md`, `spec.md` §7–§8 và xuất lại `demo-slides.pdf` | Kiểm chứng bản vá vượt chuẩn ≥85% + 100% 2 điều kiện cứng; ghi nhận trung thực 1 hồi quy nhẹ ở `B19` |

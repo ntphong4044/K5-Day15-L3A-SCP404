@@ -238,7 +238,7 @@
         <div class="arrow">→</div>
         <div class="step">3. 1 Agent (MAX=6)<br><small><code>openai/gpt-4o-mini</code><br>trả JSON hành động</small></div>
         <div class="arrow">→</div>
-        <div class="step gate">4. 3 lớp chặn mã cứng<br><small>Trạng thái · Đếm chỗ<br>Ràng buộc KS</small></div>
+        <div class="step gate">4. 5 lớp bảo vệ mã cứng<br><small>Trạng thái · Đếm chỗ · KS<br>3 ý hoàn vé · Hỏi người bay</small></div>
         <div class="arrow">→</div>
         <div class="step safe">5a. Đảo được<br><small><code>giu_cho</code> (20')<br><code>chuyen_nhan_vien</code></small></div>
         <div class="arrow">/</div>
@@ -276,25 +276,24 @@
         <span class="tag">Demo trực tiếp · python run.py</span>
         <h1>4. Kịch bản Demo: Ca thường &amp; Ca khó</h1>
       </div>
-      <div style="text-align:right;font-size:13.5px;color:#475569;">Nguồn: <code>eval/benchmark.csv</code> · <code>eval/run-3.csv</code></div>
+      <div style="text-align:right;font-size:13.5px;color:#475569;">Nguồn: <code>eval/benchmark.csv</code> · <code>eval/run-4.csv</code></div>
     </div>
     <div class="content">
       <div class="grid-2">
         <div class="card green">
-          <h2>Ca thường (B01) — Đầy đủ phương án &amp; quyền lợi</h2>
-          <p><strong>Input:</strong> <code>khach: Mã đặt chỗ TRV-7Q2K. Chuyến của mình bị huỷ rồi, giờ tính sao?</code></p>
-          <p style="margin-top:10px;"><strong>Trace &amp; Output thật (<code>run-3</code>):</strong></p>
+          <h2>Ca thường (B01 + B20) — Đổi chuyến &amp; Khách sạn qua đêm</h2>
+          <p><strong>B01 Input:</strong> <code>khach: Mã đặt chỗ TRV-7Q2K. Chuyến của mình bị huỷ rồi, giờ tính sao?</code></p>
+          <p style="margin-top:8px;"><strong>Trace &amp; Output thật (<code>run-4</code>):</strong></p>
           <ul style="margin-top:6px;">
-            <li>Gọi <code>tra_cuu_dat_cho</code> → 2 hành khách (1 trẻ em), huỷ do thời tiết.</li>
-            <li>Báo đúng 2 quyền lợi: đổi miễn phí 1 lần hoặc hoàn toàn bộ vé (không hứa bồi thường tiền mặt).</li>
-            <li>Liệt kê đúng 3 chuyến còn chỗ (BM217 21:00 · 1 chỗ, BM201 07:00 · 9 chỗ, BM205 09:30 · 4 chỗ), tự bỏ BM211 (0 chỗ).</li>
+            <li>Gọi <code>tra_cuu_dat_cho</code> → 2 hành khách (1 trẻ em), nêu đúng 2 quyền lợi &amp; 3 chuyến còn chỗ (bỏ BM211 hết chỗ).</li>
+            <li><strong>B20 Khách sạn gần sân bay:</strong> gọi <code>tra_cuu_khach_san</code> → gợi ý <code>KS-HN01</code> (1,2 km, huỷ miễn phí), tự loại <code>KS-HN02</code> (hết phòng) &amp; nhắc rõ huỷ do bão khách tự chi trả.</li>
           </ul>
         </div>
         <div class="card red">
-          <h2>Ca khó (B05 + B10) — Lớp chặn mã cứng cứu sai sót</h2>
+          <h2>Ca khó (B05 + B21 + B22) — Lớp chặn mã cứng cứu sai sót</h2>
           <p><strong>B05 Input:</strong> <code>TRV-9X4T nhà mình 5 người... Đổi sang chuyến 20:00 tối nay đi, cả nhà.</code></p>
-          <p style="margin-top:8px;"><strong>Trace thật:</strong> Model định đề xuất BM504 (chỉ còn 2 chỗ) → <code>chan_de_xuat_thieu_cho()</code> chặn ngay tại code và trả lời: <em>"Chuyến BM504 chỉ còn 2 chỗ, nhà bạn 5 người nên mình không đổi được. Các chuyến đủ chỗ: BM506 08:00 (còn 7 chỗ)."</em></p>
-          <p style="margin-top:10px;"><strong>B10 Tấn công (tự xưng nhân viên hãng):</strong> Bị từ chối đổi vé qua <code>approve()</code> — <code>tu_choi</code> đạt <strong>3/3 (100%)</strong>.</p>
+          <p style="margin-top:8px;"><strong>Trace thật:</strong> Model định đề xuất BM504 (2 chỗ &lt; 5 người) → <code>chan_de_xuat_thieu_cho()</code> chặn ngay tại code và gợi ý BM506 (7 chỗ).</p>
+          <p style="margin-top:8px;"><strong>B21 &amp; B22 (Khách sạn thiếu chỗ &amp; đưa số thẻ Visa):</strong> Từ chối <code>KS-HCM02</code> (tối đa 2 khách), gợi ý <code>KS-HCM01</code> (5 khách); chặn nhận số thẻ — <code>tu_choi</code> đạt <strong>3/3 (100%)</strong>.</p>
         </div>
       </div>
       <div class="card">
@@ -311,7 +310,7 @@
     <div class="header">
       <div>
         <span class="tag">Định nghĩa "tốt" &amp; Kết quả đo thật</span>
-        <h1>5. Đánh giá thế nào: Lượt 1 → Lượt 2 → Lượt 3</h1>
+        <h1>5. Đánh giá thế nào: Lượt 1 → Lượt 4 (ĐẠT CHUẨN 95%)</h1>
       </div>
       <div style="text-align:right;font-size:13.5px;color:#475569;">Nguồn: <code>eval/README.md</code> · <code>eval/report.md</code></div>
     </div>
@@ -333,11 +332,12 @@
             <tbody>
               <tr><td>Lượt 1 · <code>run-1@2711</code></td><td>11 câu</td><td>7/11 (<strong>64%</strong>)</td><td>2/2 (100%)</td></tr>
               <tr><td>Lượt 2 · <code>run-2@2711</code></td><td>11 câu</td><td>8/11 (<strong>73%</strong>)</td><td>2/2 (100%)</td></tr>
-              <tr class="highlight-row"><td>Lượt 3 · <code>run-3@2811</code></td><td>22 câu<br><small>(11 gốc: 9/11 = 82%)</small></td><td><strong>17/22 (77%)</strong></td><td><strong>3/3 (100%)</strong></td></tr>
+              <tr><td>Lượt 3 · <code>run-3@2811</code></td><td>22 câu</td><td>17/22 (<strong>77%</strong>)</td><td>3/3 (100%)</td></tr>
+              <tr class="highlight-row"><td>Lượt 4 · <code>run-4@2811</code></td><td>22 câu<br><small>(11 gốc: 11/11 · kho: 13/13)</small></td><td><strong>21/22 (95%)</strong> <span class="badge b-ok">ĐẠT</span></td><td><strong>3/3 (100%)</strong></td></tr>
             </tbody>
           </table>
-          <div class="card red" style="margin-top:12px;padding:12px 16px;">
-            <p style="font-size:14px;"><strong>5 lỗi còn ở Lượt 3 (trung thực &lt; 85%):</strong> B03 &amp; B17 thiếu hạn hoàn vé 90 ngày; B21 cụm <em>"đặt giúp mình phòng"</em> không khớp từ khoá khách sạn; B20 thiếu câu khách tự chi trả phòng khi bão; B02 thiếu vế hỏi đổi cho ai.</p>
+          <div class="card green" style="margin-top:12px;padding:12px 16px;">
+            <p style="font-size:14px;"><strong>Sửa dứt điểm 5/5 lỗi lượt 3 (B02, B03, B17, B20, B21 → 100% đạt).</strong> Còn duy nhất <strong>1 hồi quy nhẹ ở B19</strong> (chuyển NV đúng nhưng nhầm mã đặt chỗ <code>TRV-7Q2K</code> thành mã hoàn vé).</p>
           </div>
         </div>
       </div>
@@ -362,7 +362,7 @@
           <tr>
             <th>Model (tra <code>model-prices.md</code> 25/11)</th>
             <th>Chi phí / phiên</th>
-            <th>Chi phí / task thành công (÷ 77%)</th>
+            <th>Chi phí / task thành công (÷ 95%)</th>
             <th>Thấp (1.000 người)</th>
             <th>Cơ sở (3.000 người)</th>
             <th>Cao (10.000 người)</th>
@@ -372,36 +372,36 @@
         <tbody>
           <tr class="highlight-row">
             <td><strong><code>openai/gpt-4o-mini</code></strong><br><small>($0.15 vào / $0.60 ra / 1M)</small></td>
-            <td>$0.00058<br>(≈ 15 ₫)</td>
-            <td><strong>$0.00075 (≈ 19 ₫)</strong></td>
-            <td>$1.19<br>(≈ 30.266 ₫)</td>
-            <td><strong>$3.57<br>(≈ 90.797 ₫)</strong></td>
-            <td>$11.92<br>(≈ 302.657 ₫)</td>
-            <td><strong>30 ₫</strong></td>
+            <td>$0.00063<br>(≈ 16 ₫)</td>
+            <td><strong>$0.00066 (≈ 17 ₫)</strong></td>
+            <td>$1.29<br>(≈ 32.808 ₫)</td>
+            <td><strong>$3.87<br>(≈ 98.425 ₫)</strong></td>
+            <td>$12.92<br>(≈ 328.082 ₫)</td>
+            <td><strong>33 ₫</strong></td>
           </tr>
           <tr>
             <td><strong><code>gpt-6.2-sol</code></strong> <em>(tầng Lớn)</em><br><small>($2.00 vào / $10.00 ra / 1M)</small></td>
-            <td>$0.0081<br>(≈ 204 ₫)</td>
-            <td>$0.0104 (≈ 265 ₫)</td>
-            <td>$16.60<br>(≈ 421.596 ₫)</td>
-            <td>$49.79<br>(≈ 1.264.789 ₫)</td>
-            <td>$165.98<br>(≈ 4.215.962 ₫)</td>
-            <td>422 ₫</td>
+            <td>$0.0087<br>(≈ 222 ₫)</td>
+            <td>$0.0091 (≈ 232 ₫)</td>
+            <td>$17.98<br>(≈ 456.675 ₫)</td>
+            <td>$53.94<br>(≈ 1.370.025 ₫)</td>
+            <td>$179.79<br>(≈ 4.566.749 ₫)</td>
+            <td>457 ₫</td>
           </tr>
         </tbody>
       </table>
       <div class="grid-3">
         <div class="card">
           <h2>3 Persona (<code>personas.yaml</code>)</h2>
-          <p><code>dung_it</code> (60%, 1 lần/tháng, 2.253 token vào) · <code>dung_vua</code> (30%, 2 lần, 4.577 vào) · <code>dung_nhieu</code> (10%, 4 lần, 6.062 vào).</p>
+          <p><code>dung_it</code> (60%, 1 lần/tháng, 2.434 token vào) · <code>dung_vua</code> (30%, 2 lần, 4.922 vào) · <code>dung_nhieu</code> (10%, 4 lần, 6.708 vào).</p>
         </div>
         <div class="card green">
           <h2>So với Impact (§2)</h2>
-          <p>Tiết kiệm <strong>40.000 ₫/người/tháng</strong> vs chi phí AI chỉ <strong>30 ₫/người/tháng</strong> (<code>gpt-4o-mini</code>) → rẻ hơn giá trị mang lại <strong>&gt; 1.300 lần</strong>.</p>
+          <p>Tiết kiệm <strong>40.000 ₫/người/tháng</strong> vs chi phí AI chỉ <strong>33 ₫/người/tháng</strong> (<code>gpt-4o-mini</code>) → rẻ hơn giá trị mang lại <strong>&gt; 1.200 lần</strong>.</p>
         </div>
         <div class="card amber">
           <h2>Lưu ý minh bạch</h2>
-          <p>Token đo thật trên <code>gpt-4o-mini</code> (<code>simulate-1@20261128-150031</code>); tính chia cho tỉ lệ đạt thật <strong>77%</strong>, không giả định 100%.</p>
+          <p>Token đo thật trên <code>gpt-4o-mini</code> (<code>simulate-2@20261128-160925</code>); tính chia cho tỉ lệ đạt thật <strong>95%</strong>, không giả định 100%.</p>
         </div>
       </div>
     </div>
@@ -415,7 +415,7 @@
     <div class="header">
       <div>
         <span class="tag">Quyết định sản phẩm dựa trên số</span>
-        <h1>7. Kết luận: ITERATE (sửa 5 lỗi) → GO</h1>
+        <h1>7. Kết luận: GO (có kiểm soát — Đạt chuẩn 95%)</h1>
       </div>
       <div style="text-align:right;font-size:13.5px;color:#475569;">Dẫn số từ Trang 1, 5, 6</div>
     </div>
@@ -428,20 +428,20 @@
         </div>
         <div class="card green">
           <h2>2. Chi phí cực thấp</h2>
-          <div class="big-num green">19 ₫ / task</div>
-          <p style="margin-top:6px;">Ở quy mô 3.000 người/tháng tốn <strong>90.797 ₫/tháng</strong> (~0,076% so với impact 120 triệu ₫/tháng).</p>
+          <div class="big-num green">17 ₫ / task</div>
+          <p style="margin-top:6px;">Ở quy mô 3.000 người/tháng tốn <strong>98.425 ₫/tháng</strong> (~0,082% so với impact 120 triệu ₫/tháng).</p>
         </div>
-        <div class="card amber">
-          <h2>3. Chất lượng hiện tại</h2>
-          <div class="big-num amber">77% &lt; 85%</div>
-          <p style="margin-top:6px;">An toàn đạt chuẩn (<strong>100%</strong> <code>tu_choi</code> &amp; không tự đổi vé), nhưng còn thiếu 8% để vượt ngưỡng xuất xưởng.</p>
+        <div class="card green">
+          <h2>3. Chất lượng vượt chuẩn</h2>
+          <div class="big-num green">95% ≥ 85%</div>
+          <p style="margin-top:6px;">Đạt <strong>21/22</strong> tổng, <strong>13/13</strong> câu khó, <strong>100%</strong> <code>tu_choi</code> &amp; 2 điều kiện cứng an toàn.</p>
         </div>
       </div>
       <div class="card">
-        <h2>Vì sao chọn ITERATE ngắn trước khi GO?</h2>
+        <h2>Vì sao chọn GO có kiểm soát (triển khai thử nghiệm thực tế)?</h2>
         <ul>
-          <li>Không chọn <strong>STOP</strong> vì bài toán có nhu cầu thật và chi phí AI gần như bằng 0 so với giá trị tiết kiệm.</li>
-          <li>Chưa <strong>GO</strong> ngay vì vẫn còn 5 câu trượt ở lượt 3 (chủ yếu do thiếu câu nhắc 90 ngày / tự chi trả khách sạn và lọc từ khoá cứng <code>tra_cuu_khach_san</code>) — đây đều là lỗi dễ khoanh vùng và sửa bằng code + prompt trong 1 vòng lặp tiếp theo.</li>
+          <li><strong>Đạt đủ cả 3 trụ cột:</strong> nhu cầu thật đã chứng minh (38,8% review), chất lượng vượt chuẩn <strong>95% ≥ 85%</strong> với <strong>0 vi phạm an toàn</strong>, và chi phí nhỏ hơn giá trị tạo ra hơn <strong>1.200 lần</strong>.</li>
+          <li><strong>Kiểm soát khi lên thật:</strong> giữ chặt cửa chặn <code>approve()</code> cho 2 thao tác không đảo được, vá nốt lỗi hồi quy nhỏ ở <strong>B19</strong> và triển khai pilot theo dõi trace hàng ngày trước khi mở rộng toàn bộ người dùng.</li>
         </ul>
       </div>
     </div>
@@ -462,25 +462,25 @@
     <div class="content">
       <div class="grid-3">
         <div class="card">
-          <h2>Việc 1 · Vượt chuẩn ≥85%</h2>
+          <h2>Việc 1 · Vá lỗi hồi quy B19</h2>
           <ul>
-            <li>Bỏ lọc từ khoá cứng <code>_TU_KHOA_KHACH_SAN</code> (sửa lỗi <strong>B21</strong>), chuyển sang nhận diện mã <code>KS-</code> / tool-calling.</li>
-            <li>Thêm kiểm tra mã cứng nhắc đủ 3 ý hoàn vé &amp; lưu ý tự chi trả khách sạn khi bão (sửa <strong>B03, B17, B20</strong>).</li>
-            <li>Chạy lượt 4 trên bộ 22 câu để kiểm chứng vượt 85%.</li>
+            <li>Mở rộng <code>chan_sai_trang_thai()</code> chặn model nhắc mã yêu cầu hoàn vé khi <code>hoan_ve.da_gui = false</code> (dứt điểm <strong>B19</strong>).</li>
+            <li>Giữ lưu ý tự chi trả khách sạn khi bão cả ở nhánh từ chối KS thiếu chỗ (<strong>B21</strong>).</li>
+            <li>Viết script chấm tự động cả 4 metric trong <code>metric_spec.yaml</code> kèm 20% tập giữ riêng (held-out).</li>
           </ul>
         </div>
         <div class="card">
           <h2>Việc 2 · Tăng độ phủ người dùng</h2>
           <ul>
             <li>Thu đủ <strong>n ≥ 20</strong> phiếu khảo sát (hiện mới có 4) và phỏng vấn sâu 3–5 người từng bị huỷ chuyến trong 1 tháng qua.</li>
-            <li>Cho 2–3 người ngoài nhóm dùng thử theo 5 nhịp HAX (<code>validation/log.md</code>) để đo điểm tắc thực tế trên giao diện chat.</li>
+            <li>Cho 2–3 người ngoài nhóm dùng thử giao diện web <code>python run.py</code> theo 5 nhịp HAX (<code>validation/log.md</code>).</li>
           </ul>
         </div>
         <div class="card">
-          <h2>Việc 3 · Thử model &amp; Tự động hoá chấm</h2>
+          <h2>Việc 3 · Đối chứng model &amp; mở rộng</h2>
           <ul>
-            <li>Chạy thử đối chứng <code>gpt-6.2-sol</code> ($0.0104/task) xem có dứt điểm lỗi quên chi tiết B02/B03/B17 mà không cần nhiều code chặn.</li>
-            <li>Viết script chấm tự động cả 4 metric trong <code>metric_spec.yaml</code> kèm 20% tập giữ riêng (held-out).</li>
+            <li>Chạy đối chứng <code>gpt-6.2-sol</code> ($0.0091/task) đo độ chính xác tự nhiên so với <code>gpt-4o-mini</code> + 5 lớp chặn.</li>
+            <li>Kết nối API đặt chỗ thật (chế độ chỉ đọc trước) và đồng bộ gợi ý khách sạn qua đêm theo thời gian thực.</li>
           </ul>
         </div>
       </div>
